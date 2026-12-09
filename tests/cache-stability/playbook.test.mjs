@@ -31,13 +31,26 @@ test('playbook has no volatile content and stays small', () => {
   assert.ok(pb.length / 4 < 900, `playbook ~${Math.round(pb.length / 4)} tokens`)
 })
 
-test('OpenCode playbook uses agent ids and the subagent tool', () => {
+test('full OpenCode playbook retains the original delegation and handoff guidance', () => {
   const proj = fs.mkdtempSync(path.join(os.tmpdir(), 'mo-pb-oc-'))
-  const pb = buildPlaybook(DEFAULTS, proj, { roleName: r => r, tool: 'subagent', handoff: '/mo-handoff' })
+  const pb = buildPlaybook({ ...DEFAULTS, playbook: 'full' }, proj, { roleName: r => r, tool: 'subagent', handoff: '/mo-handoff' })
   assert.match(pb, /through the subagent tool with these agent ids/)
   assert.match(pb, /- scout: read-only/)
   assert.doesNotMatch(pb, /model-orchestrator:scout/)
   assert.match(pb, /\/mo-handoff/)
+})
+
+test('short is the default, preserves team rules, and off injects nothing', () => {
+  const proj = fs.mkdtempSync(path.join(os.tmpdir(), 'mo-pb-modes-'))
+  fs.writeFileSync(path.join(proj, 'rules.md'), 'Keep user data local.\n')
+  const cfg = { ...DEFAULTS, playbook_append: 'rules.md' }
+  const host = { roleName: r => r, tool: 'subagent' }
+  const short = buildPlaybook(cfg, proj, host)
+  const full = buildPlaybook({ ...cfg, playbook: 'full' }, proj, host)
+  assert.match(short, /Use subagent: scout — read-only code search/)
+  assert.match(short, /Keep user data local/)
+  assert.ok(short.length < full.length / 3)
+  assert.equal(buildPlaybook({ ...cfg, playbook: 'off' }, proj, host), '')
 })
 
 test('disabled roles are left out of the playbook', () => {

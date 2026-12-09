@@ -202,13 +202,14 @@ export default Plugin.define({
         if (!sessionID || playbookInjected.has(sessionID)) return
         const text = event?.prompt?.text || ""
         if (!text || text.trimStart().startsWith("/")) return
+        const { cfg } = loadConfigCached(dir)
+        if (cfg.playbook === "off") return
         // Subagent child sessions already carry their role system prompt.
         try {
           const info = unwrap(await ctx.session.get({ sessionID }), "data")
           if (info?.parentID) return
         } catch { /* session lookup unavailable */ }
         playbookInjected.add(sessionID)
-        const { cfg } = loadConfigCached(dir)
         event.prompt.text = `${buildPlaybook(cfg, dir, { roleName: r => r, tool: 'subagent', handoff: '/mo-handoff' })}\n\n${text}`
       })
     } catch (err) {

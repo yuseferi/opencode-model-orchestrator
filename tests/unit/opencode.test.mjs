@@ -74,6 +74,8 @@ test('validation accepts aliases, off and provider/model, rejects junk', () => {
   assert.ok(errors.some(e => /provider\/model/.test(e)))
   assert.ok(validateConfig(cfgOf({ presets: { standard: { scout: 'anthropic/' } } })).some(e => /valid provider\/model/.test(e)))
   assert.ok(validateConfig(cfgOf({ model_map: { haiku: 'nope' } })).some(e => /model_map\.haiku/.test(e)))
+  assert.deepEqual(validateConfig(cfgOf({ playbook: 'off' })), [])
+  assert.match(validateConfig(cfgOf({ playbook: 'verbose' })).join('\n'), /playbook: must be/)
   // A null preset must be reported, not throw during setup.
   assert.ok(validateConfig(cfgOf({ presets: { standard: null } })).some(e => /presets\.standard: must be an object/.test(e)))
 })

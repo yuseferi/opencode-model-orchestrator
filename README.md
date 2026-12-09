@@ -33,6 +33,11 @@ your main model a team of subagents, each pinned to the right model. It routes O
 `explore` and `general` agents to that team, and it blocks the classic money pits: reading generated
 files, running the full test suite, and calling the same tool in a loop.
 
+Choose MO for routing, tool guards, and usage estimates in your existing OpenCode workflow.
+[Oh My OpenCode Slim](https://github.com/alvinunreal/oh-my-opencode-slim) provides a dedicated
+orchestrator and background specialist workflows. [OmO](https://github.com/code-yeongyu/oh-my-openagent)
+also offers a standalone harness. See the [benchmark pilot](benchmarks/README.md) for what we measured.
+
 > **Status:** early (0.x). Routing, guards, loop protection, the playbook, the `/mo-*` commands and the
 > TUI HUD work against the OpenCode V2 plugin API (server and TUI parts). Automatic handoff loading after
 > a new session is not implemented yet. Try it on your own sessions before you rely on it.
@@ -118,6 +123,8 @@ them, for example a local model for the fast tier and a hosted one for the front
 - Roles that stay unresolved are logged as `plugin_start` with an `unresolved` list.
 - Merge order: plugin defaults < OpenCode defaults < user < project < `.local.json`.
 - Changes to `guards`, `preset` or `route_*` apply on the next tool call. After changing a role's model, run `/reload`.
+- New main sessions get a short delegation playbook. Set `"playbook": "full"` for the original guidance
+  or `"playbook": "off"` to skip prompt injection entirely, including `playbook_append`. Routing and guards still run.
 - Invalid presets/models and malformed config files are reported at plugin start (`plugin_start` in the
   log and a `console.warn` in the OpenCode log), not silently ignored.
 

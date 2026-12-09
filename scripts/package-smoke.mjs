@@ -78,12 +78,18 @@ const configOk = fs.existsSync(dir + '/.opencode/model-orchestrator.json')
 const promptEvent = { sessionID: 's1', prompt: { text: 'hello' }, delivery: 'steer' }
 await sessionHooks['prompt'](promptEvent)
 const playbookOk = /<model-orchestrator-playbook>/.test(promptEvent.prompt.text || '') &&
-  /through the subagent tool with these agent ids/.test(promptEvent.prompt.text || '') &&
-  /- scout:/.test(promptEvent.prompt.text || '')
+  /Use subagent: scout — read-only code search/.test(promptEvent.prompt.text || '') &&
+  promptEvent.prompt.text.endsWith('hello')
+fs.writeFileSync(dir + '/.opencode/model-orchestrator.json', JSON.stringify({ playbook: 'off' }))
+const offPrompt = { sessionID: 's2', prompt: { text: 'hello' }, delivery: 'steer' }
+await sessionHooks['prompt'](offPrompt)
+const playbookOffOk = offPrompt.prompt.text === 'hello'
+let guardWithPlaybookOff = false
+try { await before({ tool: 'shell', input: { command: 'find . -delete' }, agent: 'scout', sessionID: 's2' }) } catch { guardWithPlaybookOff = true }
 const tuiData = await import(new URL('./node_modules/opencode-model-orchestrator/dist/tui-data.js', import.meta.url).href)
 const tuiOk = typeof tuiData.hudParts === 'function' && tuiData.hudParts('standard', {}).some((p) => p.tone === 'pill' && p.text.includes('◆ MO'))
-if (!(registered && rolePrompts && allowed && blocked && commandOk && configOk && playbookOk && tuiOk)) {
-  console.error('opencode package smoke failed', { registered, rolePrompts, allowed, blocked, commandOk, configOk, playbookOk, tuiOk })
+if (!(registered && rolePrompts && allowed && blocked && commandOk && configOk && playbookOk && playbookOffOk && guardWithPlaybookOff && tuiOk)) {
+  console.error('opencode package smoke failed', { registered, rolePrompts, allowed, blocked, commandOk, configOk, playbookOk, playbookOffOk, guardWithPlaybookOff, tuiOk })
   process.exit(1)
 }
 console.log('opencode package smoke: ok')
