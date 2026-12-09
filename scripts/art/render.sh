@@ -17,6 +17,12 @@ render() { # svg width height png
 }
 
 node scripts/art/gen.mjs
+# Browsers refuse to show an <img> SVG that is not well-formed XML, so check before rendering.
+if command -v xmllint >/dev/null; then
+  xmllint --noout assets/*.svg assets/roles/*.svg
+else
+  echo "warning: xmllint not found, SVGs not validated" >&2
+fi
 render assets/banner.svg 1280 700 assets/banner.png
 render assets/logo.svg 128 128 assets/logo.png
 render assets/routing.svg 1200 520 assets/routing.png

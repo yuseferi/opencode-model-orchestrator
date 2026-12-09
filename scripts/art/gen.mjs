@@ -158,14 +158,14 @@ function logo() {
 }
 
 // ---------- role cards for the README table: each character in its own frame.
-const CARD = { main: [0.9, 182], scout: [1.1, 180], builder: [0.95, 182], architect: [0.72, 182], reviewer: [1.0, 180] }
+const CARD = { main: [0.9, 182], scout: [1.0, 180], builder: [0.95, 182], architect: [0.72, 182], reviewer: [1.0, 180] }
 function roleCard({ id, color, model, job }) {
   const [scale, y] = CARD[id]
   const draw = id === 'scout' ? () => CAST.scout({ seated: false }) : CAST[id]
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="0 0 200 220" role="img" aria-label="${id}: ${job}, runs on ${model} by default">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="0 0 200 220" role="img" aria-label="${esc(`${id}: ${job}, runs on ${model} by default`)}">
   <rect x="2" y="2" width="196" height="216" rx="24" fill="${C.panel}" stroke="${color}" stroke-width="3"/>
   <circle cx="100" cy="104" r="62" fill="${color}" opacity="0.10"/>
-  <g transform="translate(${id === 'main' ? 88 : 100} ${y}) scale(${scale})">${draw()}</g>
+  <g transform="translate(${id === 'main' ? 88 : id === 'scout' ? 86 : 100} ${y}) scale(${scale})">${draw()}</g>
   ${t(100, 204, id, { size: 20, fill: C.text, weight: 800, anchor: 'middle', font: SANS })}
 </svg>`
 }
