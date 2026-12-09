@@ -141,7 +141,7 @@ test('status shows routed cost without a saving when the parent model is not pri
   const text = statusReport(dir, '--days 1')
   assert.match(text, /routed\s+\$12\.00/)
   assert.match(text, /baseline\s+unknown/)
-  assert.match(text, /non-Claude parent/)
+  assert.match(text, /parent model with no price/)
   assert.doesNotMatch(text, /saved\s+\$/)
 })
 

@@ -161,8 +161,24 @@ not inflate the number.
 
 `--all` walks the root (default: home, up to 6 levels) for `.opencode/model-orchestrator/log.jsonl`,
 prices each session against its parent session's model, and prints per-project rows plus a grand total.
-Claude-family models are priced from `lib/core/pricing.mjs`; non-Claude models are counted but left
-unpriced. Logs written before token telemetry contain spawns only.
+Logs written before token telemetry contain spawns only.
+
+**Prices work for any provider.** Each model's price (USD per million tokens) comes from, in order:
+
+1. `prices` in your config, for models nothing else knows or that you want to count as free:
+   ```jsonc
+   { "prices": { "ollama/qwen3-coder": { "input": 0, "output": 0 } } }
+   ```
+2. OpenCode's model catalog (the `cost` OpenCode already shows for each model).
+3. [models.dev](https://models.dev), read from OpenCode's local cache (`~/.cache/opencode/models.json`,
+   no network call), for models a proxy or custom provider lists at $0. `litellm/claude-sonnet-5-5`,
+   `openrouter/anthropic/…` and Bedrock-style ids like `global.anthropic.claude-opus-5-5` are matched
+   to the first-party price. Local providers (Ollama, LM Studio, vLLM, …) are never matched this way:
+   a local `mistral` isn't billed at Mistral's API price.
+4. Built-in Claude list prices, as a last resort.
+
+Rates are stored with each subagent run, so `--all` reports stay correct later. A model with no price
+anywhere is counted but left out of the estimate.
 
 ## 🪄 Commands
 
@@ -209,8 +225,8 @@ with the plugin option `agentsDir` or `MODEL_ORCHESTRATOR_AGENTS_DIR`.
 ## ⚠️ Known limits
 
 - Token telemetry only records while the plugin runs. A subagent that finishes while the plugin is stopped is not logged.
-- Only Claude-family models have list prices. Other models are counted but left out of the savings
-  estimate.
+- Savings are list-price estimates. Discounts, batch pricing, subscriptions and long-context tiers are
+  not modelled, and a $0 local model only counts as free once you declare it under `prices`.
 
 ## 🤝 Contributing
 

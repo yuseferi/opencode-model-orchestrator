@@ -3,6 +3,7 @@
 export { hudChip, hudParts, subagents, isRunning, routingSavings } from "./lib/opencode/tui.mjs"
 import { loadConfigCached, validateConfig } from "./lib/opencode/config.mjs"
 import { activePreset } from "./lib/core/config.mjs"
+export { readPriceBook as loadPrices } from "./lib/opencode/session.mjs"
 
 /** The active preset name and the number of config problems, for the HUD chip. */
 export function loadPreset(dir) {

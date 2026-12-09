@@ -37,6 +37,9 @@ test('stopRecord emits the shared savings shape', () => {
     agent_id: 'child-1',
     session_model: 'claude-code/claude-opus-5-5[1m]',
     models: { 'litellm/global.anthropic.claude-sonnet-5-5': { input: 100, output: 25, cache_read: 50, cache_write: 10 } },
+    // No price book: the built-in Claude table prices both by family name.
+    rates: { 'litellm/global.anthropic.claude-sonnet-5-5': { input: 2, output: 10, cache_read: 0.10, cache_write: 2.50 } },
+    session_rates: { input: 4, output: 20, cache_read: 0.20, cache_write: 5 },
     cost: 0.07,
     source: 'opencode',
   })

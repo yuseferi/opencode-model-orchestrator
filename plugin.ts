@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url"
 import { loadConfig, loadConfigCached, validateConfig } from "./lib/opencode/config.mjs"
 import { resolveRoleModels } from "./lib/opencode/models.mjs"
 import { roleDefs, READ_ONLY_ROLES } from "./lib/opencode/roles.mjs"
-import { getState, logEvent, pruneLog } from "./lib/opencode/session.mjs"
+import { getState, logEvent, pruneLog, writePriceBook } from "./lib/opencode/session.mjs"
+import { priceBook } from "./lib/core/pricing.mjs"
+import { fillFromModelsDev } from "./lib/opencode/catalog.mjs"
 import { beforeCall, afterCall, DEFAULT_SUBAGENTS } from "./lib/opencode/hooks.mjs"
 import { trackUsage } from "./lib/opencode/usage.mjs"
 import { initProject, setPreset, statusReport, doctorReport, resumeHandoff, handoffPrompt, rememberPrompt, playbookPrompt } from "./lib/opencode/commands.mjs"
@@ -38,6 +40,30 @@ export default Plugin.define({
     } catch { /* no model list */ }
 
     const resolved = resolveRoleModels(cfg, models, preferredProviderID)
+    // Prices for any provider: the `prices` config, then OpenCode's model catalog, then models.dev (from
+    // OpenCode's local cache) for models listed at $0. Rebuilt at startup and whenever a subagent finishes
+    // (re-listing models and re-reading the config), and written to disk for the TUI, which has no catalog
+    // access. Pricing is best effort: any failure keeps the last book and never breaks the session.
+    const refOf = m => (m?.providerID && m?.id ? `${m.providerID}/${m.id}` : null)
+    let lastBook = {}
+    const currentBook = async (extra = []) => {
+      try {
+        let list = models
+        try {
+          const fresh = unwrap(await ctx.model.list(), "data")
+          if (Array.isArray(fresh)) list = models = fresh
+        } catch { /* keep the previous list */ }
+        const book = priceBook(list, loadConfigCached(dir).cfg.prices)
+        const refs = [...list.map(refOf), ...Object.values(resolved.roles || {}).map(refOf), ...extra].filter(Boolean)
+        fillFromModelsDev(book, refs)
+        writePriceBook(dir, book)
+        lastBook = book
+      } catch (err) {
+        logEvent(dir, { event: "hook_error", hook: "prices", message: String(err?.message || err) })
+      }
+      return lastBook
+    }
+    await currentBook()
     // A bundle (or an install outside this repo) can point at its own agents directory. The published
     // package ships dist/agents; in the source tree that path does not exist, so the shared agents/
     // directory is used via roleDefs' default.
@@ -272,7 +298,7 @@ export default Plugin.define({
     // that finish while the plugin is stopped are not recorded.
     let stopUsage
     try {
-      stopUsage = trackUsage(ctx, dir)
+      stopUsage = trackUsage(ctx, dir, currentBook)
     } catch (err) {
       logEvent(dir, { event: "hook_error", hook: "usage_setup", message: String(err?.message || err) })
     }

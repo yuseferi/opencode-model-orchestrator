@@ -3,7 +3,7 @@
 /** @jsxImportSource @opentui/solid */
 import { Plugin, usePlugin } from "@opencode/plugin/tui"
 import { For, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js"
-import { hudChip, hudParts, subagents, isRunning, routingSavings, loadPreset } from "./dist/tui-data.js"
+import { hudChip, hudParts, subagents, isRunning, routingSavings, loadPreset, loadPrices } from "./dist/tui-data.js"
 
 // One theme hue per role, stable across light and dark themes.
 const ROLE_ORDER = ["scout", "builder", "architect", "reviewer"]
@@ -81,7 +81,9 @@ function useSessionModel(props) {
     const agents = subagents(sessions, root)
     let parentModel = null
     try { parentModel = data.get(root)?.model || null } catch { /* not loaded yet */ }
-    const savings = routingSavings(agents, parentModel)
+    let book = {}
+    try { book = loadPrices(dir()) } catch { /* Claude models are still priced */ }
+    const savings = routingSavings(agents, parentModel, book)
     return { agents, savings, preset: cfg().name, errors: cfg().errors }
   })
 

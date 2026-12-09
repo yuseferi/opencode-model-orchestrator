@@ -43,7 +43,7 @@ test('subagents excludes the main session and sessions without an agent', () => 
     session('a', 'model-orchestrator/scout', 'opencode-go', 'claude-haiku-5-5', { running: true }),
     { id: 'b', model: { providerID: 'x', id: 'y' } },
   ], 'r')
-  assert.deepEqual(strip(agents), [{ id: 'a', role: 'scout', model: 'haiku', provider: 'go', running: true, at: 0 }])
+  assert.deepEqual(strip(agents), [{ id: 'a', role: 'scout', model: 'haiku', provider: 'go', running: true, at: 0, modelRef: 'opencode-go/claude-haiku-5-5' }])
 })
 
 test('running groups split by provider, count parallel agents and keep spawn order', () => {
