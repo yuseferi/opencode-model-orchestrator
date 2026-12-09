@@ -1,3 +1,9 @@
+# [0.2.0](https://github.com/yuseferi/opencode-model-orchestrator/compare/v0.1.1...v0.2.0) (2026-12-09)
+
+### Features
+
+* price any provider in the savings estimate ([9dd7c24](https://github.com/yuseferi/opencode-model-orchestrator/commit/9dd7c2400367d5172b7242a514ebe9e27ff408a1))
+
 ## [0.1.1](https://github.com/yuseferi/opencode-model-orchestrator/compare/v0.1.0...v0.1.1) (2026-12-09)
 
 ### Bug Fixes
