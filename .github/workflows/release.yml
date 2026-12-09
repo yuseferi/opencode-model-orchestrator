@@ -8,9 +8,6 @@ on:
 
 jobs:
   release:
-    # Off until the package exists on npm with this repo as its Trusted Publisher.
-    # Set the repository variable RELEASE_ENABLED=true to turn it on (see CONTRIBUTING.md).
-    if: vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write # create the GitHub Release and push the release commit/tag
