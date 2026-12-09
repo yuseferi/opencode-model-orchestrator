@@ -6,3 +6,6 @@ dist/
 .opencode/model-orchestrator/log.jsonl
 .opencode/model-orchestrator/log.jsonl.lock
 .opencode/model-orchestrator.local.json
+
+# Local Claude Code / plugin session state
+.claude/
