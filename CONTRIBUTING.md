@@ -29,7 +29,22 @@ npm install      # release tooling only; the plugin itself has no dependencies
 npm test         # node:test, no build needed
 npm run build    # dist/plugin.js, dist/tui-data.js, dist/agents/
 npm run smoke    # pack the tarball and load it like a consumer would
+npm pack --dry-run  # only dist/, tui.tsx, README, LICENSE and the example should ship
 ```
+
+`dist/` is generated and git-ignored; `prepack` builds it for `npm pack` and `npm publish`.
+
+### Where things live
+
+| Path | What |
+|---|---|
+| `plugin.ts` | Server part: agent registration, tool hooks, commands |
+| `tui.tsx` | TUI part (HUD). Ships as source so OpenCode compiles it with its own Solid runtime |
+| `agents/*.md` | Role prompts and read-only shell allow-lists |
+| `lib/core/` | Host-neutral policy: router, guards, pricing, playbook, config |
+| `lib/opencode/` | OpenCode glue: config, model resolution, hooks, session log, telemetry, HUD model, commands |
+| `scripts/` | Build, package smoke test, logo/diagram rendering (`art/`) |
+| `tests/` | `node:test` unit tests and playbook cache-stability checks |
 
 ## Testing against your OpenCode
 
@@ -45,10 +60,12 @@ the project; warnings are prefixed with `model-orchestrator:` in the OpenCode lo
 
 ## Artwork
 
-The monsters live in `scripts/art/characters.mjs`; the banner, logo and role cards in `scripts/art/gen.mjs`.
-Run `scripts/art/render.sh` to rebuild the SVGs and PNGs in `assets/`. New monsters and poses are very
-welcome. Keep them original, with thick ink outlines and the role colours from the HUD (◆ main teal,
-◎ scout cyan, ▣ builder lime, ◈ architect pink, ✔ reviewer amber).
+The README banner and crew images (`assets/banner.jpg`, `assets/crew.jpg`) were generated with Google
+Gemini; replace them with a 1920×1080 JPEG of similar weight (~0.5 MB). The logo comes from
+`scripts/art/gen.mjs`; the routing diagram is hand-written `assets/routing.svg`. Run
+`scripts/art/render.sh` to rebuild the logo and the PNGs. Keep the crew's role colours (◆ main teal,
+◎ scout amber, ▣ builder orange, ◈ architect violet, ✔ reviewer emerald), and label roles by tier, never by
+a vendor's model name: OpenCode can route any role to any provider.
 
 ## Pull request checklist
 
@@ -74,12 +91,18 @@ Releases are automated with `semantic-release` on every push to `main` (`release
 version from the commit messages, updates `CHANGELOG.md`, tags, creates the GitHub Release and publishes
 to npm with OIDC Trusted Publishing and provenance. No npm token is stored in the repo.
 
-One-time setup, already done for this repo once it's live:
+Use [Conventional Commits](https://www.conventionalcommits.org): `feat:` → minor, `fix:` → patch,
+`feat!:` / `BREAKING CHANGE:` → major; `docs:`, `ci:`, `chore:`, `test:` don't release.
 
-1. Publish the first version by hand: `npm login && npm publish` (prepack builds `dist/`).
-2. On npmjs.com → package settings → **Trusted Publisher**: GitHub Actions, repo
-   `yuseferi/opencode-model-orchestrator`, workflow `release.yml`.
-3. In the GitHub repo settings → Variables → Actions, set `RELEASE_ENABLED` to `true`.
+One-time setup (done):
+
+1. Publish the first version by hand: `npm login && npm publish --no-provenance` (prepack builds
+   `dist/`; provenance only works from CI).
+2. Make this repo's `release.yml` the package's Trusted Publisher:
+   `npm trust github opencode-model-orchestrator --repo yuseferi/opencode-model-orchestrator --file release.yml --allow-publish`
+   (or npmjs.com → package settings → Trusted Publisher).
+
+`plugin-scan.yml` runs the AI plugin security scanner on every push and pull request.
 
 ## Code of conduct
 

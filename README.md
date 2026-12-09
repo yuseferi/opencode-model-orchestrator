@@ -4,7 +4,7 @@
 
 # opencode-model-orchestrator
 
-**Your main model conducts. Cheaper models play the easy parts. You stop paying Opus prices for `grep`.**
+**Your main model conducts. Faster, cheaper models play the easy parts. Stop burning frontier tokens on `grep`.**
 
 [![Works with OpenCode](https://img.shields.io/badge/works%20with-OpenCode-7C5CFF?style=flat-square)](https://opencode.ai)
 [![npm version](https://img.shields.io/npm/v/opencode-model-orchestrator.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/opencode-model-orchestrator)
@@ -15,9 +15,9 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](./CONTRIBUTING.md)
 [![Sponsor](https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/yuseferi)
 
-<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/banner.svg" alt="Five cartoon monsters run an OpenCode session: the teal main session shouts the plan through a megaphone, scout (haiku) sits on the window with a spyglass, architect (opus) has a lightbulb idea, builder (sonnet) raises a wrench and reviewer (haiku) inspects the guard line with a magnifying glass" width="100%" />
+<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/banner.jpg" alt="opencode-model-orchestrator: a lion conductor in a tuxedo (your main model) stands on a glowing podium and routes work to four animal specialists: a meerkat explorer with a spyglass (scout, fast search, light tier), a great horned owl with glasses, a lightbulb and blueprints (architect, deep reasoning, frontier tier), a beaver engineer in goggles with a wrench (builder, code and edits, mid tier) and a raccoon inspector in a deerstalker with a magnifying glass and a clipboard (reviewer, diff guard, fast tier). Badges: OpenCode compatible, all providers supported, routing active, 57% saved." width="100%" />
 
-[Quickstart](#-quickstart) · [Meet the monsters](#-meet-the-monsters) · [Configure](#%EF%B8%8F-configure) · [HUD](#-hud) · [Commands](#-commands) · [Contributing](./CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/yuseferi)
+[Quickstart](#-quickstart) · [Meet the crew](#-meet-the-crew) · [Configure](#%EF%B8%8F-configure) · [HUD](#-hud) · [Commands](#-commands) · [Contributing](./CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/yuseferi)
 
 **Enjoying the plugin? [⭐ Star the repo](https://github.com/yuseferi/opencode-model-orchestrator)**: stars are how other OpenCode users find it.
 
@@ -37,18 +37,23 @@ files, running the full test suite, and calling the same tool in a loop.
 > TUI HUD work against the OpenCode V2 plugin API (server and TUI parts). Automatic handoff loading after
 > a new session is not implemented yet. Try it on your own sessions before you rely on it.
 
-## 👾 Meet the monsters
+## 🎬 Meet the crew
 
-| | Role | Default model | What it does |
-|:-:|---|---|---|
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/main.svg" width="96" alt="main"> | **main session** | your model | Plans, delegates bounded work, checks the results |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/scout.svg" width="96" alt="scout"> | **scout** | haiku | Read-only search: "where is X / who calls Y" |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/builder.svg" width="96" alt="builder"> | **builder** | sonnet | Bounded change from a clear spec, plus narrow checks |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/architect.svg" width="96" alt="architect"> | **architect** | opus | Escalation only: design, races, problems still failing after two tries |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/reviewer.svg" width="96" alt="reviewer"> | **reviewer** | haiku | Checks a diff against the intent before a commit |
+<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/crew.jpg" alt="The subagents of opencode-model-orchestrator, one card each: main session, a lion conductor (your main model, any provider, orchestrator); scout, a meerkat explorer (fast or light tier, read-only search); builder, a beaver engineer (mid or code tier, bounded code editing); architect, a great horned owl strategist (frontier or reasoning tier, design and escalation); reviewer, a raccoon inspector (fast tier, commit guard)" width="100%" />
 
-Models come from the active preset (`eco`, `standard`, `max`) and resolve to whatever providers you have
-installed. See [Configure](#%EF%B8%8F-configure).
+| Role | Tier | Default alias¹ | What it does |
+|---|---|---|---|
+| **main session** | orchestrator | your model | 🦁 The conductor: plans, delegates bounded work, checks the results |
+| **scout** | fast · read-only | `haiku` | 🔭 The explorer: read-only search, "where is X / who calls Y"; looks everywhere, touches nothing |
+| **builder** | balanced · code | `sonnet` | 🦫 The engineer: bounded change from a clear spec, plus narrow checks |
+| **architect** | deep · reasoning | `opus` | 🦉 The strategist: escalation only; design, races, problems still failing after two tries |
+| **reviewer** | fast · diff guard | `haiku` | 🦝 The inspector: checks a diff against the intent before a commit |
+
+¹ **Any provider, any model.** `haiku`, `sonnet` and `opus` are only the default tier aliases (lightweight,
+mid, frontier). OpenCode can talk to any provider, so point each alias at whatever you run with
+`model_map` (`openai/*`, `google/*`, `deepseek/*`, `openrouter/*`, `ollama/*`, a LiteLLM proxy,
+`anthropic/*`, ...), or put a `provider/model` id straight into a preset. Models come from the active
+preset (`eco`, `standard`, `max`). See [Configure](#%EF%B8%8F-configure).
 
 <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/routing.svg" alt="Routing: the main session sends subagent calls through the MO router and guards to scout, builder, architect or reviewer, each on its preset model" width="100%" />
 
@@ -68,28 +73,7 @@ Or add it to your config by hand:
 }
 ```
 
-Reload OpenCode (`/reload`). The package is self-contained. It ships the bundled server plugin, the TUI source (OpenCode compiles it with its own Solid/OpenTUI runtime) and the four role prompts. The OpenCode host provides `@opencode/plugin`, `solid-js` and `@opentui/*`, so the package declares none of them as dependencies. It is not meant to be installed outside OpenCode.
-
-## 🧑‍💻 Install (local development)
-
-```bash
-git clone https://github.com/yuseferi/opencode-model-orchestrator.git
-cd opencode-model-orchestrator
-npm run build   # needs Bun (https://bun.sh)
-```
-
-```jsonc
-// opencode.jsonc: path to the repository directory, not to plugin.ts
-{
-  "$schema": "https://opencode.ai/config.json",
-  "plugins": ["/path/to/opencode-model-orchestrator"]
-}
-```
-
-Reload OpenCode (`/reload`) after you change the plugin or a role's model. Guard and routing config is
-re-read on every tool call, so changes to `guards`, `preset` or `route_*` don't need a reload. The local
-plugin loads the built `dist/plugin.js` (via `exports`), so rerun `npm run build` after you change
-`plugin.ts`, `lib/core` or `lib/opencode`.
+Reload OpenCode (`/reload`). That's it: no dependencies to install. Working on the plugin itself? See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## ⚙️ Configure
 
@@ -113,6 +97,19 @@ shared preset config:
 }
 ```
 
+The aliases are tier names, not a vendor lock-in. Any provider OpenCode can reach works, and you can mix
+them, for example a local model for the fast tier and a hosted one for the frontier tier:
+
+```jsonc
+{
+  "model_map": {
+    "haiku": "ollama/qwen3-coder",
+    "sonnet": "openai/gpt-5",
+    "opus": "google/gemini-2.5-pro"
+  }
+}
+```
+
 - A preset value may be a family alias (`haiku`, `sonnet`, `opus`, `fable`), a `provider/model` id, or `off`.
 - Aliases resolve through `model_map` first. With no entry, the adapter picks an installed model whose id
   or name contains the family, **from the default provider only**. If that provider has no match the role
@@ -120,6 +117,7 @@ shared preset config:
   than sent to a role that would inherit the session model.
 - Roles that stay unresolved are logged as `plugin_start` with an `unresolved` list.
 - Merge order: plugin defaults < OpenCode defaults < user < project < `.local.json`.
+- Changes to `guards`, `preset` or `route_*` apply on the next tool call. After changing a role's model, run `/reload`.
 - Invalid presets/models and malformed config files are reported at plugin start (`plugin_start` in the
   log and a `console.warn` in the OpenCode log), not silently ignored.
 
@@ -204,39 +202,6 @@ load with the preset model and role prompt. Do not define your own agents with t
 The published package ships `dist/agents`; if you install it somewhere unusual, override the directory
 with the plugin option `agentsDir` or `MODEL_ORCHESTRATOR_AGENTS_DIR`.
 
-## 🛠️ Development
-
-```bash
-npm install          # release tooling only; the plugin has no runtime dependencies
-npm test             # unit tests (node --test)
-npm run build        # writes dist/plugin.js, dist/tui-data.js and dist/agents/
-npm run smoke        # packs the real tarball and loads it from a fake node_modules
-npm pack --dry-run   # check that only dist/, tui.tsx, README, LICENSE and the example ship
-```
-
-`dist/` is generated and git-ignored. `prepack` builds it for `npm pack` and `npm publish`.
-
-## 🗂️ Layout
-
-| Path | What |
-|---|---|
-| `plugin.ts` | Server part: `Plugin.define`, agent registration, tool hooks, commands |
-| `tui.tsx` | TUI part: the composer line and the home chip. Ships as source so OpenCode uses its own Solid runtime |
-| `tui-data.ts` | Entry for the bundled policy behind the TUI (`dist/tui-data.js`) |
-| `agents/*.md` | Role prompts and read-only shell allow-lists for scout, builder, architect and reviewer |
-| `lib/core/` | Host-neutral policy: router, guards, signals, pricing, playbook, config, lock, logs |
-| `lib/opencode/config.mjs` | `.opencode/` paths, config merge (with mtime cache), validation |
-| `lib/opencode/models.mjs` | `provider/model` parsing, family resolution and auto-detection |
-| `lib/opencode/roles.mjs` | Role descriptions and prompts read from `agents/*.md`; read-only shell lists |
-| `lib/opencode/hooks.mjs` | Pure `beforeCall` / `afterCall` decisions (unit-tested) |
-| `lib/opencode/session.mjs` | In-process session state and the JSONL log |
-| `lib/opencode/usage.mjs` | Subagent token telemetry: terminal events → `subagent_stop` log records |
-| `lib/opencode/tui.mjs` | Pure HUD model: subagent extraction, grouping, parts and chip (unit-tested) |
-| `lib/opencode/commands.mjs` | `mo-init`, `mo-preset`, `mo-status`, `mo-doctor`, `mo-resume` and the model-driven prompts |
-| `scripts/build.mjs` | Bundles the server part and the TUI policy data, copies the agent files |
-| `scripts/package-smoke.mjs` | Loads the packed tarball the way a consumer would |
-| `scripts/art/` | The monsters (`characters.mjs`), the logo, banner and role cards (`gen.mjs`), PNG rendering (`render.sh`) |
-
 ## 🗺️ Roadmap
 
 - Automatic handoff loading after a new session (run `/mo-resume` yourself).
@@ -249,7 +214,7 @@ npm pack --dry-run   # check that only dist/, tui.tsx, README, LICENSE and the e
 
 ## 🤝 Contributing
 
-Bug reports, presets that worked for you, new guards and new monsters are all welcome. Start with
+Bug reports, presets that worked for you, new guards and new characters are all welcome. Start with
 [CONTRIBUTING.md](./CONTRIBUTING.md). Security issues go through [SECURITY.md](./SECURITY.md), not public issues.
 
 ## 💖 Sponsor
@@ -258,4 +223,4 @@ If routing saves you money, consider [sponsoring the project](https://github.com
 
 ## 📄 License
 
-[MIT](LICENSE). The artwork in `assets/` is original and under the same license.
+[MIT](LICENSE). The banner and crew images (`assets/banner.jpg`, `assets/crew.jpg`) were generated with Google Gemini; the rest of `assets/` is original and under the same license.

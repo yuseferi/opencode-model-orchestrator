@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Render the SVG artwork to 2x PNGs with headless Chrome (GitHub shows SVG fine; PNGs are for
-# social previews and places that don't render SVG). Usage: scripts/art/render.sh [chrome-binary]
+# Regenerate assets/logo.svg and render the SVG artwork (logo, routing diagram) to 2x PNGs with headless
+# Chrome. GitHub shows SVG fine; PNGs are for social previews and places that don't render SVG.
+# Usage: scripts/art/render.sh [chrome-binary]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 CHROME="${1:-${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}}"
@@ -19,12 +20,10 @@ render() { # svg width height png
 node scripts/art/gen.mjs
 # Browsers refuse to show an <img> SVG that is not well-formed XML, so check before rendering.
 if command -v xmllint >/dev/null; then
-  xmllint --noout assets/*.svg assets/roles/*.svg
+  xmllint --noout assets/*.svg
 else
   echo "warning: xmllint not found, SVGs not validated" >&2
 fi
-render assets/banner.svg 1280 700 assets/banner.png
 render assets/logo.svg 128 128 assets/logo.png
 render assets/routing.svg 1200 520 assets/routing.png
-for f in assets/roles/*.svg; do render "$f" 200 220 "${f%.svg}.png"; done
 echo "rendered PNGs in assets/"
