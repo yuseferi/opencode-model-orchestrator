@@ -1,6 +1,6 @@
 # Contributing to opencode-model-orchestrator
 
-Thanks for wanting to join the crew! 🐙 The project is small and focused, and it should stay that way, so
+Thanks for your interest! The project is small and focused, and it should stay that way, so
 please read this short guide before you open a PR.
 
 ## Project philosophy
@@ -45,9 +45,9 @@ the project; warnings are prefixed with `model-orchestrator:` in the OpenCode lo
 
 ## Artwork
 
-Maestro and the crew are generated: edit `scripts/art/gen.mjs`, then run `scripts/art/render.sh` to
-rebuild the SVGs and PNGs in `assets/`. New characters are very welcome. Keep them original and in the
-same style (dark stage, thick ink outlines, the role colours from the HUD).
+The logo, banner and role cards are generated: edit `scripts/art/gen.mjs`, then run
+`scripts/art/render.sh` to rebuild the SVGs and PNGs in `assets/`. Keep the terminal look and the role
+colours from the HUD (◆ MO teal, ◎ scout cyan, ▣ builder lime, ◈ architect pink, ✔ reviewer amber).
 
 ## Pull request checklist
 

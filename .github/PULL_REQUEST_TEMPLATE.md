@@ -8,7 +8,7 @@
 - [ ] ✨ New feature (non-breaking)
 - [ ] 💥 Breaking change
 - [ ] 📝 Documentation only
-- [ ] 🎨 Artwork (Maestro and the crew)
+- [ ] 🎨 Artwork (logo, banner, role cards)
 - [ ] 🔧 Internal / refactor
 
 ## Checklist

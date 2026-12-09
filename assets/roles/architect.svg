@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="architect: hard problems, runs on opus by default">
+  <rect x="2" y="2" width="196" height="196" rx="24" fill="#0B1122" stroke="#F472B6" stroke-width="3"/>
+  <circle cx="100" cy="84" r="52" fill="#F472B6" opacity="0.12"/>
+  <text x="100" y="112" font-family="ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="80" font-weight="700" fill="#F472B6" text-anchor="middle">◈</text>
+  <text x="100" y="164" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" fill="#E6E9F5" text-anchor="middle">architect</text>
+  <rect x="70" y="172" width="60" height="2" fill="#F472B6" opacity="0.6"/>
+</svg>

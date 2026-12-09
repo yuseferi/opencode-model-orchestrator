@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/logo.svg" alt="opencode-model-orchestrator logo: Maestro the octopus in a top hat" width="128" height="128" />
+<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/logo.svg" alt="opencode-model-orchestrator logo: a diamond routing into three model nodes" width="128" height="128" />
 
 # opencode-model-orchestrator
 
@@ -15,9 +15,9 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](./CONTRIBUTING.md)
 [![Sponsor](https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/yuseferi)
 
-<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/banner.svg" alt="Maestro the octopus conducts a robot crew on stage: scout on haiku, builder on sonnet, architect on opus, reviewer on haiku" width="100%" />
+<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/banner.svg" alt="An OpenCode session: the main model splits a task into subagent calls; scout and reviewer run on haiku, builder on sonnet, opus stays idle, a guard blocks a full test suite, and the HUD shows 57% saved" width="100%" />
 
-[Quickstart](#-quickstart) · [Meet the crew](#-meet-the-crew) · [Configure](#%EF%B8%8F-configure) · [HUD](#-hud) · [Commands](#-commands) · [Contributing](./CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/yuseferi)
+[Quickstart](#-quickstart) · [Roles](#-roles) · [Configure](#%EF%B8%8F-configure) · [HUD](#-hud) · [Commands](#-commands) · [Contributing](./CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/yuseferi)
 
 **Enjoying the plugin? [⭐ Star the repo](https://github.com/yuseferi/opencode-model-orchestrator)**: stars are how other OpenCode users find it.
 
@@ -29,23 +29,23 @@
 
 One strong model doing everything is expensive. Most of a coding session is searching files, making
 small edits and running checks, and a cheap model does those fine. `opencode-model-orchestrator` gives
-your main model a crew of subagents, each pinned to the right model. It routes OpenCode's built-in
-`explore` and `general` agents to that crew, and it blocks the classic money pits: reading generated
+your main model a team of subagents, each pinned to the right model. It routes OpenCode's built-in
+`explore` and `general` agents to that team, and it blocks the classic money pits: reading generated
 files, running the full test suite, and calling the same tool in a loop.
 
 > **Status:** early (0.x). Routing, guards, loop protection, the playbook, the `/mo-*` commands and the
 > TUI HUD work against the OpenCode V2 plugin API (server and TUI parts). Automatic handoff loading after
 > a new session is not implemented yet. Try it on your own sessions before you rely on it.
 
-## 🎻 Meet the crew
+## 🎭 Roles
 
 | | Role | Default model | What it does |
 |:-:|---|---|---|
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/crew/maestro.svg" width="88" alt="maestro"> | **maestro** | your model | Plans, delegates bounded work, checks the results |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/crew/scout.svg" width="88" alt="scout"> | **scout** | haiku | Read-only search: "where is X / who calls Y" |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/crew/builder.svg" width="88" alt="builder"> | **builder** | sonnet | Bounded change from a clear spec, plus narrow checks |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/crew/architect.svg" width="88" alt="architect"> | **architect** | opus | Escalation only: design, races, problems still failing after two tries |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/crew/reviewer.svg" width="88" alt="reviewer"> | **reviewer** | haiku | Checks a diff against the intent before a commit |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/main.svg" width="72" alt="main"> | **main session** | your model | Plans, delegates bounded work, checks the results |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/scout.svg" width="72" alt="scout"> | **scout** | haiku | Read-only search: "where is X / who calls Y" |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/builder.svg" width="72" alt="builder"> | **builder** | sonnet | Bounded change from a clear spec, plus narrow checks |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/architect.svg" width="72" alt="architect"> | **architect** | opus | Escalation only: design, races, problems still failing after two tries |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/reviewer.svg" width="72" alt="reviewer"> | **reviewer** | haiku | Checks a diff against the intent before a commit |
 
 Models come from the active preset (`eco`, `standard`, `max`) and resolve to whatever providers you have
 installed. See [Configure](#%EF%B8%8F-configure).
@@ -53,6 +53,12 @@ installed. See [Configure](#%EF%B8%8F-configure).
 <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/routing.svg" alt="Routing: the main session sends subagent calls through the MO router and guards to scout, builder, architect or reviewer, each on its preset model" width="100%" />
 
 ## 🚀 Quickstart
+
+```bash
+opencode plugin add opencode-model-orchestrator
+```
+
+Or add it to your config by hand:
 
 ```jsonc
 // opencode.jsonc
@@ -229,7 +235,7 @@ npm pack --dry-run   # check that only dist/, tui.tsx, README, LICENSE and the e
 | `lib/opencode/commands.mjs` | `mo-init`, `mo-preset`, `mo-status`, `mo-doctor`, `mo-resume` and the model-driven prompts |
 | `scripts/build.mjs` | Bundles the server part and the TUI policy data, copies the agent files |
 | `scripts/package-smoke.mjs` | Loads the packed tarball the way a consumer would |
-| `scripts/art/` | Generates the artwork in `assets/` (`gen.mjs`) and renders PNGs (`render.sh`) |
+| `scripts/art/` | Generates the logo, banner and role cards in `assets/` (`gen.mjs`) and renders PNGs (`render.sh`) |
 
 ## 🗺️ Roadmap
 
@@ -243,13 +249,13 @@ npm pack --dry-run   # check that only dist/, tui.tsx, README, LICENSE and the e
 
 ## 🤝 Contributing
 
-Bug reports, presets that worked for you, new guards and new crew members are all welcome. Start with
+Bug reports, presets that worked for you, new guards and artwork are all welcome. Start with
 [CONTRIBUTING.md](./CONTRIBUTING.md). Security issues go through [SECURITY.md](./SECURITY.md), not public issues.
 
 ## 💖 Sponsor
 
-If the crew saves you money, consider [sponsoring the project](https://github.com/sponsors/yuseferi). It keeps the octopus fed.
+If routing saves you money, consider [sponsoring the project](https://github.com/sponsors/yuseferi).
 
 ## 📄 License
 
-[MIT](LICENSE). Maestro and the crew are original artwork made for this project, under the same license.
+[MIT](LICENSE). The artwork in `assets/` is original and under the same license.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="main: plans, delegates and verifies, runs on yours by default">
+  <rect x="2" y="2" width="196" height="196" rx="24" fill="#0B1122" stroke="#2DD4BF" stroke-width="3"/>
+  <circle cx="100" cy="84" r="52" fill="#2DD4BF" opacity="0.12"/>
+  <text x="100" y="112" font-family="ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="80" font-weight="700" fill="#2DD4BF" text-anchor="middle">◆</text>
+  <text x="100" y="164" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" fill="#E6E9F5" text-anchor="middle">main</text>
+  <rect x="65.5" y="172" width="69" height="2" fill="#2DD4BF" opacity="0.6"/>
+</svg>
