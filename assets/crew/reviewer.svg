@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240" role="img" aria-label="reviewer: checks the diff, runs on haiku by default">
+  <rect x="2" y="2" width="216" height="236" rx="22" fill="#0B1020" stroke="#FBBF24" stroke-width="3"/>
+  <circle cx="110" cy="110" r="70" fill="#FBBF24" opacity="0.10"/>
+  <g transform="translate(110 184) scale(0.88)"><g>
+    <ellipse cx="0" cy="0" rx="38" ry="6" fill="#000" opacity="0.25"/>
+    <rect x="-20" y="-16" width="14" height="16" rx="4" fill="#FBBF24" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="6" y="-16" width="14" height="16" rx="4" fill="#FBBF24" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-64" rx="44" ry="52" fill="#FBBF24" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="-16" cy="-96" rx="10" ry="6" fill="#F8FAFC" opacity="0.35" transform="rotate(-30 -16 -96)"/>
+    <circle cx="-16" cy="-76" r="8" fill="#F8FAFC" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-14.5" cy="-75" r="4" fill="#1A1433"/><circle cx="-12.9" cy="-77" r="1.36" fill="#F8FAFC"/>
+    <circle cx="16" cy="-76" r="15" fill="#C7F9FF" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="17" cy="-75" r="6" fill="#1A1433"/><circle cx="19" cy="-77" r="2" fill="#F8FAFC"/>
+    <path d="M30 -70 C40 -56 36 -40 30 -32" fill="none" stroke="#1A1433" stroke-width="2"/>
+    <path d="M-8 -50 h16" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="translate(-50 -40) rotate(-10)">
+      <rect x="-22" y="-30" width="44" height="58" rx="5" fill="#F8FAFC" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+      <rect x="-9" y="-36" width="18" height="10" rx="3" fill="#94A3B8" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+      <path d="M-14 -12 l4 4 l8 -9 M-14 4 l4 4 l8 -9" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-14 18 l8 -6 M-14 12 l8 6" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M2 -10 h12 M2 6 h12 M2 18 h12" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g></g>
+  <text x="110" y="214" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">reviewer</text>
+</svg>

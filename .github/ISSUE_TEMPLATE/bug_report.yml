@@ -1,0 +1,77 @@
+name: 🐛 Bug report
+description: Something isn't working as expected
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug! 🐙 Please fill out the sections below so we can reproduce it quickly.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug.
+      placeholder: My explore calls are not routed to scout...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: I expected explore to run as scout on haiku.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Numbered list of exact steps. Include relevant config snippets.
+      placeholder: |
+        1. .opencode/model-orchestrator.json contains ...
+        2. Start OpenCode and ask ...
+        3. The HUD shows ...
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: opencode-version
+    attributes:
+      label: OpenCode version
+      placeholder: output of `opencode --version`
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Node.js version & OS
+      placeholder: e.g. Node 22.5, macOS 15
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: /mo-doctor output
+      description: Run `/mo-doctor` in OpenCode and paste the result.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log lines
+      description: Lines from `.opencode/model-orchestrator/log.jsonl` (events only, no prompts) and any `model-orchestrator:` warnings from the OpenCode log.
+      render: shell

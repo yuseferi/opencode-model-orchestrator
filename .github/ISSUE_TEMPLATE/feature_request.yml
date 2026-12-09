@@ -1,0 +1,35 @@
+name: ✨ Feature request
+description: Suggest an idea for the plugin
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the use case, not the solution.
+      placeholder: My sessions still burn opus tokens when ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      placeholder: Describe how you'd like the plugin to behave.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      placeholder: Workarounds you've tried, or other plugins that solve part of this.
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      description: This plugin focuses on routing subagent work to the right model and keeping sessions lean.
+      options:
+        - label: My request is about routing, presets, guards, the playbook, commands, the HUD or savings reporting
+          required: true

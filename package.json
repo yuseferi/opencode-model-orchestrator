@@ -1,0 +1,59 @@
+{
+  "name": "opencode-model-orchestrator",
+  "version": "0.1.0",
+  "description": "OpenCode plugin: cost-aware subagent routing (scout / builder / architect / reviewer), presets, guards, a short playbook and a TUI HUD.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yusef Mohamadi (https://github.com/yuseferi)",
+  "keywords": [
+    "agents",
+    "cost",
+    "cost-optimization",
+    "llm",
+    "model-routing",
+    "opencode",
+    "opencode-plugin",
+    "orchestration",
+    "subagents"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuseferi/opencode-model-orchestrator.git"
+  },
+  "bugs": "https://github.com/yuseferi/opencode-model-orchestrator/issues",
+  "homepage": "https://github.com/yuseferi/opencode-model-orchestrator#readme",
+  "exports": {
+    ".": "./dist/plugin.js",
+    "./tui": "./tui.tsx"
+  },
+  "files": [
+    "dist",
+    "tui.tsx",
+    "README.md",
+    "LICENSE",
+    "model-orchestrator.example.json"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/",
+    "smoke": "npm pack --silent && node scripts/package-smoke.mjs opencode-model-orchestrator-*.tgz",
+    "prepack": "npm run build",
+    "release": "semantic-release"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/yuseferi"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/git": "^11.0.1",
+    "semantic-release": "^26.0.2"
+  }
+}

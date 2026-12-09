@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+dist/
+*.tgz
+# Private log and personal preset from running the plugin in this repo
+.opencode/model-orchestrator/log.jsonl
+.opencode/model-orchestrator/log.jsonl.lock
+.opencode/model-orchestrator.local.json

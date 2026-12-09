@@ -1,0 +1,25 @@
+{
+  "preset": "standard",
+  "presets": {
+    "eco": { "scout": "haiku", "builder": "haiku", "architect": "sonnet", "reviewer": "off" },
+    "standard": { "scout": "haiku", "builder": "sonnet", "architect": "opus", "reviewer": "haiku" },
+    "max": { "scout": "sonnet", "builder": "sonnet", "architect": "opus", "reviewer": "sonnet" }
+  },
+  "model_map": {
+    "haiku": "anthropic/claude-haiku-4-5",
+    "sonnet": "anthropic/claude-sonnet-5-5",
+    "opus": "anthropic/claude-opus-5-5"
+  },
+  "disabled_agents": [],
+  "memory_dir": "agent-memory",
+  "route_builtin_explore": true,
+  "route_general_purpose": "builder",
+  "guards": {
+    "loop": true,
+    "deny_generated": ["**/*.pb.go", "**/mocks/**"],
+    "narrow_tests": { "block": ["go test ./..."] },
+    "large_read_shunt": false
+  },
+  "handoff": { "calls_threshold": 200 },
+  "escalation": { "enabled": true, "after_failures": 2 }
+}

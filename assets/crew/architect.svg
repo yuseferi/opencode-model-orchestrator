@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="240" viewBox="0 0 220 240" role="img" aria-label="architect: solves the hard part, runs on opus by default">
+  <rect x="2" y="2" width="216" height="236" rx="22" fill="#0B1020" stroke="#F472B6" stroke-width="3"/>
+  <circle cx="110" cy="110" r="70" fill="#F472B6" opacity="0.10"/>
+  <g transform="translate(110 184) scale(0.88)"><g>
+    <ellipse cx="0" cy="0" rx="40" ry="6" fill="#000" opacity="0.25"/>
+    <path d="M-22 0 L-18 -22 M22 0 L18 -22" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="7"/>
+    <rect x="-32" y="-84" width="64" height="66" rx="16" fill="#F472B6" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-14 -62 h28 M-14 -50 h18" stroke="#1A1433" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <rect x="-28" y="-132" width="56" height="46" rx="12" fill="#F472B6" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="-11" cy="-110" r="8" fill="#F8FAFC" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="-11" cy="-111.5" r="4" fill="#1A1433"/><circle cx="-9.4" cy="-113.5" r="1.36" fill="#F8FAFC"/><circle cx="11" cy="-110" r="8" fill="#F8FAFC" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="11" cy="-111.5" r="4" fill="#1A1433"/><circle cx="12.6" cy="-113.5" r="1.36" fill="#F8FAFC"/>
+    <path d="M-7 -96 h14" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-30 -132 A30 30 0 0 1 30 -132 Z" fill="#C7F9FF" opacity="0.9" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M-16 -140 q6 -8 12 0 q6 -8 12 0 M-12 -148 q8 -6 16 0" fill="none" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(-48 -58) rotate(-30)">
+      <rect x="-10" y="-34" width="20" height="68" rx="10" fill="#60A5FA" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+      <path d="M-4 -20 v40 M4 -20 v40 M-8 -6 h16 M-8 8 h16" stroke="#F8FAFC" stroke-width="2" opacity="0.8"/>
+    </g>
+    <path d="M32 -64 C48 -60 50 -44 44 -36" fill="none" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="8"/>
+    <path d="M32 -64 C48 -60 50 -44 44 -36" fill="none" stroke="#F472B6" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+  <text x="110" y="214" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">architect</text>
+</svg>

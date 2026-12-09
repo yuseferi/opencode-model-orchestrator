@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 OpenCode docs
+    url: https://opencode.ai/docs
+    about: General OpenCode usage questions belong here.
+  - name: 💬 Discussions
+    url: https://github.com/yuseferi/opencode-model-orchestrator/discussions
+    about: Open-ended questions, ideas, preset tips or show-and-tell.
