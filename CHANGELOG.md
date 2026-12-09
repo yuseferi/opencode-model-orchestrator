@@ -1,3 +1,9 @@
+## [0.1.1](https://github.com/yuseferi/opencode-model-orchestrator/compare/v0.1.0...v0.1.1) (2026-12-09)
+
+### Bug Fixes
+
+* **art:** emit well-formed SVG so GitHub can display the images ([c3144f5](https://github.com/yuseferi/opencode-model-orchestrator/commit/c3144f560f5c566e84a673be20d68a7277d6e322))
+
 # 0.1.0 (2026-12-09)
 
 ### Features
