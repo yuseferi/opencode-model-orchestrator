@@ -1,3 +1,9 @@
+# [0.3.0](https://github.com/yuseferi/opencode-model-orchestrator/compare/v0.2.0...v0.3.0) (2026-12-09)
+
+### Features
+
+* make the default playbook shorter ([5b286a3](https://github.com/yuseferi/opencode-model-orchestrator/commit/5b286a339707dfe660667d64b46535629c113273))
+
 # [0.2.0](https://github.com/yuseferi/opencode-model-orchestrator/compare/v0.1.1...v0.2.0) (2026-12-09)
 
 ### Features
