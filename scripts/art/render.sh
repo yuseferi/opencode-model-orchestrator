@@ -17,8 +17,8 @@ render() { # svg width height png
 }
 
 node scripts/art/gen.mjs
-render assets/banner.svg 1280 600 assets/banner.png
+render assets/banner.svg 1280 700 assets/banner.png
 render assets/logo.svg 128 128 assets/logo.png
 render assets/routing.svg 1200 520 assets/routing.png
-for f in assets/roles/*.svg; do render "$f" 200 200 "${f%.svg}.png"; done
+for f in assets/roles/*.svg; do render "$f" 200 220 "${f%.svg}.png"; done
 echo "rendered PNGs in assets/"

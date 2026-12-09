@@ -1,7 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="architect: hard problems, runs on opus by default">
-  <rect x="2" y="2" width="196" height="196" rx="24" fill="#0B1122" stroke="#F472B6" stroke-width="3"/>
-  <circle cx="100" cy="84" r="52" fill="#F472B6" opacity="0.12"/>
-  <text x="100" y="112" font-family="ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="80" font-weight="700" fill="#F472B6" text-anchor="middle">◈</text>
-  <text x="100" y="164" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" fill="#E6E9F5" text-anchor="middle">architect</text>
-  <rect x="70" y="172" width="60" height="2" fill="#F472B6" opacity="0.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="0 0 200 220" role="img" aria-label="architect: hard problems, runs on opus by default">
+  <rect x="2" y="2" width="196" height="216" rx="24" fill="#0B1122" stroke="#F472B6" stroke-width="3"/>
+  <circle cx="100" cy="104" r="62" fill="#F472B6" opacity="0.10"/>
+  <g transform="translate(100 182) scale(0.72)"><g>
+    <ellipse cx="0" cy="2" rx="40" ry="7" fill="#000" opacity="0.28"/>
+    <ellipse cx="-15" cy="-4" rx="12" ry="7" fill="#F472B6" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/><ellipse cx="15" cy="-4" rx="12" ry="7" fill="#F472B6" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/>
+    <path d="M-34 -10 C-46 -60 -34 -132 0 -136 C34 -132 46 -60 34 -10 C22 0 -22 0 -34 -10 Z" fill="#F472B6" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-40" rx="20" ry="22" fill="rgba(255,255,255,0.28)"/>
+    <path d="M-30 -126 C-30 -150 26 -154 32 -130 C20 -122 -18 -120 -30 -126 Z" fill="#6D28D9" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/>
+    <circle cx="2" cy="-148" r="5" fill="#6D28D9" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="-12" cy="-100" r="9" fill="#F8FAFC" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/><circle cx="-12" cy="-102" r="4.68" fill="#1A1433"/><circle cx="-10.02" cy="-104.34" r="1.6199999999999999" fill="#F8FAFC"/><circle cx="12" cy="-100" r="9" fill="#F8FAFC" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/><circle cx="12" cy="-102" r="4.68" fill="#1A1433"/><circle cx="13.98" cy="-104.34" r="1.6199999999999999" fill="#F8FAFC"/>
+    <ellipse cx="-24" cy="-84" rx="7" ry="4.5" fill="#FB7FB0" opacity="0.7"/><ellipse cx="24" cy="-84" rx="7" ry="4.5" fill="#FB7FB0" opacity="0.7"/>
+    <path d="M-6 -82 Q0 -78 6 -82" fill="none" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/>
+    <path d="M30 -74 C44 -72 46 -88 36 -96" fill="none" stroke="#1A1433" stroke-width="12" stroke-linecap="round"/><path d="M30 -74 C44 -72 46 -88 36 -96" fill="none" stroke="#F472B6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-32 -66 C-50 -62 -56 -50 -58 -40" fill="none" stroke="#1A1433" stroke-width="12" stroke-linecap="round"/><path d="M-32 -66 C-50 -62 -56 -50 -58 -40" fill="none" stroke="#F472B6" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(-60 -40)">
+      <circle cx="0" cy="-2" r="5" fill="#94A3B8" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5"/>
+      <path d="M-2 2 L-18 44 M2 2 L16 44" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+      <path d="M-2 2 L-18 44 M2 2 L16 44" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(46 -170)">
+      <path d="M-12 4 C-20 -12 -10 -26 0 -26 C10 -26 20 -12 12 4 L8 12 L-8 12 Z" fill="#FDE68A" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+      <rect x="-8" y="12" width="16" height="9" rx="2" fill="#94A3B8" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+      <path d="M-22 -26 l-6 -6 M22 -26 l6 -6 M0 -34 v-8 M-30 -6 h-8 M30 -6 h8" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g></g>
+  <text x="100" y="204" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#E6E9F5" text-anchor="middle">architect</text>
 </svg>

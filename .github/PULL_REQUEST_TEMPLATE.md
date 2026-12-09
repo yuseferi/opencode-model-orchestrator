@@ -8,7 +8,7 @@
 - [ ] ✨ New feature (non-breaking)
 - [ ] 💥 Breaking change
 - [ ] 📝 Documentation only
-- [ ] 🎨 Artwork (logo, banner, role cards)
+- [ ] 🎨 Artwork (the monsters, banner, logo)
 - [ ] 🔧 Internal / refactor
 
 ## Checklist

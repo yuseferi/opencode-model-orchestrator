@@ -1,7 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="scout: find & read, runs on haiku by default">
-  <rect x="2" y="2" width="196" height="196" rx="24" fill="#0B1122" stroke="#38BDF8" stroke-width="3"/>
-  <circle cx="100" cy="84" r="52" fill="#38BDF8" opacity="0.12"/>
-  <text x="100" y="112" font-family="ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="80" font-weight="700" fill="#38BDF8" text-anchor="middle">◎</text>
-  <text x="100" y="164" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" fill="#E6E9F5" text-anchor="middle">scout</text>
-  <rect x="65.5" y="172" width="69" height="2" fill="#38BDF8" opacity="0.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="0 0 200 220" role="img" aria-label="scout: find & read, runs on haiku by default">
+  <rect x="2" y="2" width="196" height="216" rx="24" fill="#0B1122" stroke="#38BDF8" stroke-width="3"/>
+  <circle cx="100" cy="104" r="62" fill="#38BDF8" opacity="0.10"/>
+  <g transform="translate(100 180) scale(1.1)"><g>
+    <ellipse cx="0" cy="2" rx="34" ry="7" fill="#000" opacity="0.28"/><ellipse cx="-13" cy="-4" rx="12" ry="7" fill="#38BDF8" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/><ellipse cx="13" cy="-4" rx="12" ry="7" fill="#38BDF8" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/>
+    <path d="M-20 -58 L-28 -82 L-8 -64 Z M20 -58 L28 -82 L8 -64 Z" fill="#38BDF8" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/>
+    <circle cx="0" cy="-34" r="34" fill="#38BDF8" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-18" rx="18" ry="11" fill="rgba(255,255,255,0.28)"/>
+    <circle cx="0" cy="-42" r="15" fill="#F8FAFC" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/><circle cx="4" cy="-43" r="7.800000000000001" fill="#1A1433"/><circle cx="7.3" cy="-46.9" r="2.6999999999999997" fill="#F8FAFC"/>
+    <path d="M-8 -16 Q0 -10 8 -16" fill="none" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5"/>
+    <path d="M-30 -26 C-42 -22 -44 -10 -38 -4" fill="none" stroke="#1A1433" stroke-width="12" stroke-linecap="round"/><path d="M-30 -26 C-42 -22 -44 -10 -38 -4" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M28 -30 C38 -40 44 -48 50 -54" fill="none" stroke="#1A1433" stroke-width="12" stroke-linecap="round"/><path d="M28 -30 C38 -40 44 -48 50 -54" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(46 -56) rotate(-24)">
+      <rect x="0" y="-7" width="26" height="14" rx="4" fill="#D4A373" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+      <rect x="24" y="-10" width="22" height="20" rx="4" fill="#B08968" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+      <ellipse cx="47" cy="0" rx="4" ry="10" fill="#C7F9FF" stroke="#1A1433" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+    </g>
+  </g></g>
+  <text x="100" y="204" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" fill="#E6E9F5" text-anchor="middle">scout</text>
 </svg>

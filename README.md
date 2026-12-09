@@ -15,9 +15,9 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](./CONTRIBUTING.md)
 [![Sponsor](https://img.shields.io/badge/sponsor-GitHub%20Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/yuseferi)
 
-<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/banner.svg" alt="An OpenCode session: the main model splits a task into subagent calls; scout and reviewer run on haiku, builder on sonnet, opus stays idle, a guard blocks a full test suite, and the HUD shows 57% saved" width="100%" />
+<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/banner.svg" alt="Five cartoon monsters run an OpenCode session: the teal main session shouts the plan through a megaphone, scout (haiku) sits on the window with a spyglass, architect (opus) has a lightbulb idea, builder (sonnet) raises a wrench and reviewer (haiku) inspects the guard line with a magnifying glass" width="100%" />
 
-[Quickstart](#-quickstart) · [Roles](#-roles) · [Configure](#%EF%B8%8F-configure) · [HUD](#-hud) · [Commands](#-commands) · [Contributing](./CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/yuseferi)
+[Quickstart](#-quickstart) · [Meet the monsters](#-meet-the-monsters) · [Configure](#%EF%B8%8F-configure) · [HUD](#-hud) · [Commands](#-commands) · [Contributing](./CONTRIBUTING.md) · [Sponsor](https://github.com/sponsors/yuseferi)
 
 **Enjoying the plugin? [⭐ Star the repo](https://github.com/yuseferi/opencode-model-orchestrator)**: stars are how other OpenCode users find it.
 
@@ -37,15 +37,15 @@ files, running the full test suite, and calling the same tool in a loop.
 > TUI HUD work against the OpenCode V2 plugin API (server and TUI parts). Automatic handoff loading after
 > a new session is not implemented yet. Try it on your own sessions before you rely on it.
 
-## 🎭 Roles
+## 👾 Meet the monsters
 
 | | Role | Default model | What it does |
 |:-:|---|---|---|
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/main.svg" width="72" alt="main"> | **main session** | your model | Plans, delegates bounded work, checks the results |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/scout.svg" width="72" alt="scout"> | **scout** | haiku | Read-only search: "where is X / who calls Y" |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/builder.svg" width="72" alt="builder"> | **builder** | sonnet | Bounded change from a clear spec, plus narrow checks |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/architect.svg" width="72" alt="architect"> | **architect** | opus | Escalation only: design, races, problems still failing after two tries |
-| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/reviewer.svg" width="72" alt="reviewer"> | **reviewer** | haiku | Checks a diff against the intent before a commit |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/main.svg" width="96" alt="main"> | **main session** | your model | Plans, delegates bounded work, checks the results |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/scout.svg" width="96" alt="scout"> | **scout** | haiku | Read-only search: "where is X / who calls Y" |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/builder.svg" width="96" alt="builder"> | **builder** | sonnet | Bounded change from a clear spec, plus narrow checks |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/architect.svg" width="96" alt="architect"> | **architect** | opus | Escalation only: design, races, problems still failing after two tries |
+| <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/roles/reviewer.svg" width="96" alt="reviewer"> | **reviewer** | haiku | Checks a diff against the intent before a commit |
 
 Models come from the active preset (`eco`, `standard`, `max`) and resolve to whatever providers you have
 installed. See [Configure](#%EF%B8%8F-configure).
@@ -235,7 +235,7 @@ npm pack --dry-run   # check that only dist/, tui.tsx, README, LICENSE and the e
 | `lib/opencode/commands.mjs` | `mo-init`, `mo-preset`, `mo-status`, `mo-doctor`, `mo-resume` and the model-driven prompts |
 | `scripts/build.mjs` | Bundles the server part and the TUI policy data, copies the agent files |
 | `scripts/package-smoke.mjs` | Loads the packed tarball the way a consumer would |
-| `scripts/art/` | Generates the logo, banner and role cards in `assets/` (`gen.mjs`) and renders PNGs (`render.sh`) |
+| `scripts/art/` | The monsters (`characters.mjs`), the logo, banner and role cards (`gen.mjs`), PNG rendering (`render.sh`) |
 
 ## 🗺️ Roadmap
 
@@ -249,7 +249,7 @@ npm pack --dry-run   # check that only dist/, tui.tsx, README, LICENSE and the e
 
 ## 🤝 Contributing
 
-Bug reports, presets that worked for you, new guards and artwork are all welcome. Start with
+Bug reports, presets that worked for you, new guards and new monsters are all welcome. Start with
 [CONTRIBUTING.md](./CONTRIBUTING.md). Security issues go through [SECURITY.md](./SECURITY.md), not public issues.
 
 ## 💖 Sponsor

@@ -45,9 +45,10 @@ the project; warnings are prefixed with `model-orchestrator:` in the OpenCode lo
 
 ## Artwork
 
-The logo, banner and role cards are generated: edit `scripts/art/gen.mjs`, then run
-`scripts/art/render.sh` to rebuild the SVGs and PNGs in `assets/`. Keep the terminal look and the role
-colours from the HUD (◆ MO teal, ◎ scout cyan, ▣ builder lime, ◈ architect pink, ✔ reviewer amber).
+The monsters live in `scripts/art/characters.mjs`; the banner, logo and role cards in `scripts/art/gen.mjs`.
+Run `scripts/art/render.sh` to rebuild the SVGs and PNGs in `assets/`. New monsters and poses are very
+welcome. Keep them original, with thick ink outlines and the role colours from the HUD (◆ main teal,
+◎ scout cyan, ▣ builder lime, ◈ architect pink, ✔ reviewer amber).
 
 ## Pull request checklist
 
