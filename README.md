@@ -42,6 +42,10 @@ also offers a standalone harness. See the [benchmark pilot](benchmarks/README.md
 > TUI HUD work against the OpenCode V2 plugin API (server and TUI parts). Automatic handoff loading after
 > a new session is not implemented yet. Try it on your own sessions before you rely on it.
 
+![Edited OpenCode demo: Explore routes to Scout on a lower-cost model, the guard blocks go test ./..., and the targeted checkout test passes.](./assets/demo.gif)
+
+*Edited replay of a real OpenCode V2 session: the main model stays on GPT‑6 Sol while Scout searches on GPT‑6 Luna.*
+
 ## 🎬 Meet the crew
 
 <img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/crew.jpg" alt="The subagents of opencode-model-orchestrator, one card each: main session, a lion conductor (your main model, any provider, orchestrator); scout, a meerkat explorer (fast or light tier, read-only search); builder, a beaver engineer (mid or code tier, bounded code editing); architect, a great horned owl strategist (frontier or reasoning tier, design and escalation); reviewer, a raccoon inspector (fast tier, commit guard)" width="100%" />
