@@ -139,15 +139,16 @@ them, for example a local model for the fast tier and a hosted one for the front
 Two theme-aware TUI surfaces:
 
 ```text
- ◆ MO  threeway  │  ⠸ ◎ scout haiku·go ×2   ⠸ ▣ builder sonnet·litellm  │  ✓ 1 done  │  ▼ 57% saved   (composer)
+ ◆ MO  threeway  │  ⠸ ◎ scout haiku·go ×2   ⠸ ▣ builder sonnet·litellm  │  ✓ 1 done  │  ▼ 57% cheaper · subagents   (composer)
  ◆ MO  threeway                                                                                (home chip)
 ```
 
 The `◆ MO` pill uses the theme accent. Each role has an icon (`◎` scout, `▣` builder, `◈` architect,
 `✔` reviewer) and a theme colour; running roles are bold with a spinner, `×N` counts parallel calls, and
 the provider tag shows where the role ran. With nothing running it shows the most recent route
-(`◈ last architect opus·bedrock`) or `● ready`. `✓ N done` counts finished subagents. `▼ N% saved` is the share of the MO subagents' cost on the main session's
-model that routing avoided (list prices); `▲ N% extra` means routing used a stronger model,
+(`◈ last architect opus·bedrock`) or `● ready`. `✓ N done` counts finished subagents. `▼ N% cheaper · subagents` compares the MO subagents' tokens on their own
+model with the same tokens on the main session's model (list prices); `▲ N% extra · subagents` means routing
+used a stronger model,
 and it is left out when the main model has no list price. The session total is not repeated: OpenCode's
 footer already shows it. `⚠ N config` appears when the config has a problem. The bar sits on a 14% tint of the theme
 accent (blended in the plugin, since terminals have no transparency). The spinner only ticks

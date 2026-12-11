@@ -83,7 +83,7 @@ test('running line: brand pill, spinner, role icon, model·provider, count, done
   ], 'r')
   const line = hudLine('threeway', { agents, savings: { saved: 1.7, baseline: 3 }, frame: 2 })
   assert.equal(line,
-    ` ◆ MO  threeway  │  ${SPINNER[2]} ${ROLE_ICONS.scout} scout haiku·go ×2   ${SPINNER[2]} ${ROLE_ICONS.architect} architect opus·bedrock  │  ✓ 1 done  │  ▼ 57% saved`)
+    ` ◆ MO  threeway  │  ${SPINNER[2]} ${ROLE_ICONS.scout} scout haiku·go ×2   ${SPINNER[2]} ${ROLE_ICONS.architect} architect opus·bedrock  │  ✓ 1 done  │  ▼ 57% cheaper · subagents`)
   const parts = hudParts('threeway', { agents })
   assert.equal(parts[0].tone, 'pill')
   assert.ok(parts.some(p => p.tone === 'active' && p.role === 'architect'))
@@ -116,9 +116,9 @@ test('routingSavings prices MO subagent tokens against the main session model', 
 })
 
 test('the bar shows the saving as a percentage, never the session total', () => {
-  assert.match(hudLine('t', { savings: { saved: 0.42, baseline: 0.74 } }), /▼ 57% saved$/)
-  assert.match(hudLine('t', { savings: { saved: -0.3, baseline: 1 } }), /▲ 30% extra$/)
-  assert.doesNotMatch(hudLine('t', { savings: { saved: 0.001, baseline: 1 } }), /saved|extra/)
-  assert.doesNotMatch(hudLine('t', { savings: { saved: 0.001, baseline: 0.002 } }), /saved|extra/)
+  assert.match(hudLine('t', { savings: { saved: 0.42, baseline: 0.74 } }), /▼ 57% cheaper · subagents$/)
+  assert.match(hudLine('t', { savings: { saved: -0.3, baseline: 1 } }), /▲ 30% extra · subagents$/)
+  assert.doesNotMatch(hudLine('t', { savings: { saved: 0.001, baseline: 1 } }), /cheaper|extra/)
+  assert.doesNotMatch(hudLine('t', { savings: { saved: 0.001, baseline: 0.002 } }), /cheaper|extra/)
   assert.doesNotMatch(hudLine('t', { savings: null }), /[$%]/)
 })

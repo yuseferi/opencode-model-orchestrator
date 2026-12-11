@@ -122,7 +122,7 @@ test('status reports OpenCode savings from logged subagent tokens', () => {
   assert.match(text, /Estimated MO subagent cost/)
   assert.match(text, /routed\s+\$12\.00/)
   assert.match(text, /all on opus\s+\$24\.00/)
-  assert.match(text, /saved\s+\$12\.00\s+\(50%\)/)
+  assert.match(text, /saved on subagents\s+\$12\.00\s+\(50% cheaper\)/)
 })
 
 test('status shows routed cost without a saving when the parent model is not priced', () => {
@@ -142,7 +142,7 @@ test('status shows routed cost without a saving when the parent model is not pri
   assert.match(text, /routed\s+\$12\.00/)
   assert.match(text, /baseline\s+unknown/)
   assert.match(text, /parent model with no price/)
-  assert.doesNotMatch(text, /saved\s+\$/)
+  assert.match(text, /saved on subagents\s+—/)
 })
 
 test('status --all aggregates OpenCode savings across projects', () => {

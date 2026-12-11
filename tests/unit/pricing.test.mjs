@@ -117,7 +117,7 @@ test('status estimates savings for non-Claude models from the rates recorded on 
   const text = statusReport(dir, '--days 1')
   assert.match(text, /routed\s+\$1\.00\s+\(deepseek-v4\.1-flash \$1\.00\)/)
   assert.match(text, /all on gpt-6\.1-sol\s+\$10\.00/)
-  assert.match(text, /saved\s+\$9\.00\s+\(90%\)/)
+  assert.match(text, /saved on subagents\s+\$9\.00\s+\(90% cheaper\)/)
 })
 
 test('routingSavings prices any provider with the price book', () => {

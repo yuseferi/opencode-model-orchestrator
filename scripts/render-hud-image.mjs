@@ -59,7 +59,7 @@ const panel = (caption, parts) => `<figure><figcaption>${caption}</figcaption><d
 fs.writeFileSync(out, `<!doctype html><meta charset="utf-8"><style>
 body{margin:0;background:#010409;font:14px/1.6 Menlo,"SF Mono",monospace;color:${C.base};padding:16px}
 figure{margin:0 0 14px} figcaption{font:600 12px -apple-system,system-ui,sans-serif;color:#8b949e;margin:0 0 6px 2px;letter-spacing:.02em}
-.term{background:${C.bg};border:1px solid ${C.border};border-radius:8px;padding:10px 14px;width:860px;box-sizing:border-box}
+.term{background:${C.bg};border:1px solid ${C.border};border-radius:8px;padding:10px 14px;width:1120px;box-sizing:border-box}
 .hud{white-space:pre;margin:0 -14px 6px;padding:0 14px 0 0;background:${C.bar}} .box{white-space:pre} .bar{color:${C.accent}} .ph{color:${C.muted}}
 </style>
 ${panel('WHILE SUBAGENTS RUN', hudParts('threeway', { agents: running, savings: { saved: 0.42, baseline: 0.74 }, frame: 3 }))}
