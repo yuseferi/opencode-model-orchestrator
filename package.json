@@ -1,6 +1,6 @@
 {
   "name": "opencode-model-orchestrator",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "OpenCode plugin: cost-aware subagent routing (scout / builder / architect / reviewer), presets, guards, a short playbook and a TUI HUD.",
   "type": "module",
   "license": "MIT",

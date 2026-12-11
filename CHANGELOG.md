@@ -1,3 +1,9 @@
+## [0.3.1](https://github.com/yuseferi/opencode-model-orchestrator/compare/v0.3.0...v0.3.1) (2026-12-11)
+
+### Bug Fixes
+
+* say the savings are on subagents ([a42c9d8](https://github.com/yuseferi/opencode-model-orchestrator/commit/a42c9d8d297e575587912c1a18c4fa589d266396))
+
 # [0.3.0](https://github.com/yuseferi/opencode-model-orchestrator/compare/v0.2.0...v0.3.0) (2026-12-09)
 
 ### Features
