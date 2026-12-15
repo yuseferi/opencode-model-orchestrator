@@ -1,7 +1,7 @@
 {
   "name": "opencode-model-orchestrator",
   "version": "0.3.1",
-  "description": "OpenCode plugin: cost-aware subagent routing (scout / builder / architect / reviewer), presets, guards, a short playbook and a TUI HUD. Cuts subagent spend by 51–97% in real use.",
+  "description": "Keep your main model. Send routine subagent work (search, edits, review) to cheaper models. Blocks wasteful tool calls and shows the savings in the HUD. OpenCode V2 plugin — 51–97% lower subagent spend.",
   "type": "module",
   "license": "MIT",
   "author": "Yusef Mohamadi (https://github.com/yuseferi)",
