@@ -161,6 +161,8 @@ recorded for the savings report (see below).
 
 ## 💸 Savings
 
+In real OpenCode V2 usage over ten days, routing cut subagent spend by **51% overall**, reaching **96–97%** on delegation-heavy projects (list-price estimate; main-session tokens excluded).
+
 The server subscribes to `session.execution.*` events. When a child session ends, it reads that
 session's cumulative tokens and cost and appends a `subagent_stop` event to the local log. Only MO roles
 (`scout`, `builder`, `architect`, `reviewer`) are priced, so other orchestration plugins' subagents do
