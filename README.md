@@ -6,6 +6,10 @@
 
 **Your main model conducts. Faster, cheaper models play the easy parts. Stop burning frontier tokens on `grep`.**
 
+<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/savings.svg" alt="Routing savings: 51% lower subagent spend overall, 96–97% on delegation-heavy projects (list-price estimate)" width="100%" />
+
+**In real OpenCode V2 usage over ten days, routing cut subagent spend by 51% overall, reaching 96–97% on delegation-heavy projects** (list-price estimate; main-session tokens excluded).
+
 [![Works with OpenCode](https://img.shields.io/badge/works%20with-OpenCode-7C5CFF?style=flat-square)](https://opencode.ai)
 [![npm version](https://img.shields.io/npm/v/opencode-model-orchestrator.svg?style=flat-square&color=cb3837&logo=npm)](https://www.npmjs.com/package/opencode-model-orchestrator)
 [![npm downloads](https://img.shields.io/npm/dm/opencode-model-orchestrator.svg?style=flat-square&color=cb3837)](https://www.npmjs.com/package/opencode-model-orchestrator)
@@ -160,10 +164,6 @@ against a remote server. It needs an OpenCode release with TUI plugin slots (2.4
 recorded for the savings report (see below).
 
 ## 💸 Savings
-
-<img src="https://raw.githubusercontent.com/yuseferi/opencode-model-orchestrator/main/assets/savings.svg" alt="Routing savings: 51% lower subagent spend overall, 96–97% on delegation-heavy projects (list-price estimate)" width="100%" />
-
-**In real OpenCode V2 usage over ten days, routing cut subagent spend by 51% overall, reaching 96–97% on delegation-heavy projects** (list-price estimate; main-session tokens excluded).
 
 The server subscribes to `session.execution.*` events. When a child session ends, it reads that
 session's cumulative tokens and cost and appends a `subagent_stop` event to the local log. Only MO roles
