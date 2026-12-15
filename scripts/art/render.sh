@@ -26,4 +26,5 @@ else
 fi
 render assets/logo.svg 128 128 assets/logo.png
 render assets/routing.svg 1200 520 assets/routing.png
+render assets/savings.svg 1200 250 assets/savings.png
 echo "rendered PNGs in assets/"

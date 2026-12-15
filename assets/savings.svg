@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-label="Routing savings in real OpenCode V2 usage: 51% lower subagent spend overall, 96 to 97% on delegation-heavy projects, list-price estimate">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#17153a"/></linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4ade80" stop-opacity="0.18"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#fff" opacity="0.06"/></pattern>
+  </defs>
+  <rect width="1200" height="250" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="250" rx="22" fill="url(#dots)"/>
+  <ellipse cx="260" cy="150" rx="260" ry="170" fill="url(#glow)"/>
+  <text x="52" y="52" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#67e8f9">ROUTING SAVINGS · REAL OPENCODE V2 USAGE</text>
+  <text x="52" y="170" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="112" font-weight="800" fill="#4ade80">51%</text>
+  <text x="335" y="128" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#e6e9f5">lower subagent spend overall</text>
+  <text x="335" y="163" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="17" fill="#8b95bd">over 10 days of real work</text>
+  <rect x="742" y="72" width="1.5" height="106" fill="#2c3a5a"/>
+  <text x="790" y="136" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="62" font-weight="800" fill="#67e8f9">96–97%</text>
+  <text x="790" y="171" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="17" fill="#8b95bd">on delegation-heavy projects</text>
+  <text x="52" y="218" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#7c86b0">List-price estimate · main-session tokens and context saved by delegating are not included</text>
+</svg>
