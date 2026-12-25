@@ -1,7 +1,7 @@
 {
   "name": "opencode-model-orchestrator",
   "version": "0.3.1",
-  "description": "Keep your main model. Send routine subagent work (search, edits, review) to cheaper models. Blocks wasteful tool calls and shows the savings in the HUD. OpenCode V2 plugin — 51–97% lower subagent spend.",
+  "description": "Choose which model each OpenCode subagent runs on. Keep your main model, send searches and routine work to cheaper ones, block wasteful tool calls, and see the estimated savings. For OpenCode V2.",
   "type": "module",
   "license": "MIT",
   "author": "Yusef Mohamadi (https://github.com/yuseferi)",

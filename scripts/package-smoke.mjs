@@ -37,18 +37,23 @@ import plugin from 'opencode-model-orchestrator'
 const dir = new URL('./proj', import.meta.url).pathname
 const hooks = {}, agents = {}, commands = {}, sessionHooks = {}
 const synthetic = [], sent = []
+const main = { providerID: 'openai', id: 'gpt-6-sol' }
+let catalog = [main, { providerID: 'openai', id: 'gpt-6-luna' }]
+let transformAgents
 const ctx = {
   location: { directory: dir },
-  model: { default: async () => ({ location: {}, data: { providerID: 'anthropic' } }), list: async () => ({ location: {}, data: [] }) },
+  model: { default: async () => ({ location: {}, data: main }), list: async () => ({ location: {}, data: catalog }) },
   agent: {
     transform: async (cb) => {
-      cb({
+      transformAgents = () => cb({
         update: (id, fn) => { const a = {}; fn(a); agents[id] = a },
         get: (id) => agents[id],
         list: () => [], remove: () => {}, default: () => {},
       })
+      transformAgents()
       return { dispose: async () => {} }
     },
+    reload: async () => transformAgents(),
     list: async () => ({ location: {}, data: [] }),
   },
   tool: { hook: async (name, cb) => { hooks[name] = cb; return { dispose: async () => {} } } },
@@ -86,15 +91,29 @@ await sessionHooks['prompt'](offPrompt)
 const playbookOffOk = offPrompt.prompt.text === 'hello'
 let guardWithPlaybookOff = false
 try { await before({ tool: 'shell', input: { command: 'find . -delete' }, agent: 'scout', sessionID: 's2' }) } catch { guardWithPlaybookOff = true }
+// A provider that lists its models after startup: the next subagent call must pick them up.
+const firstModel = agents.scout?.model?.id
+catalog = [main]
+const noFast = { tool: 'subagent', input: { agent: 'explore' }, agent: 'build', sessionID: 's3' }
+await before(noFast)
+catalog = [main, { providerID: 'openai', id: 'gpt-7-luna' }]
+const withFast = { tool: 'subagent', input: { agent: 'explore' }, agent: 'build', sessionID: 's3' }
+await before(withFast)
+const lateModelsOk = firstModel === 'gpt-6-luna' && noFast.input.agent === 'explore' &&
+  withFast.input.agent === 'scout' && agents.scout.model.id === 'gpt-7-luna'
 const tuiData = await import(new URL('./node_modules/opencode-model-orchestrator/dist/tui-data.js', import.meta.url).href)
 const tuiOk = typeof tuiData.hudParts === 'function' && tuiData.hudParts('standard', {}).some((p) => p.tone === 'pill' && p.text.includes('◆ MO'))
-if (!(registered && rolePrompts && allowed && blocked && commandOk && configOk && playbookOk && playbookOffOk && guardWithPlaybookOff && tuiOk)) {
-  console.error('opencode package smoke failed', { registered, rolePrompts, allowed, blocked, commandOk, configOk, playbookOk, playbookOffOk, guardWithPlaybookOff, tuiOk })
+if (!(registered && rolePrompts && allowed && blocked && commandOk && configOk && playbookOk && playbookOffOk && guardWithPlaybookOff && lateModelsOk && tuiOk)) {
+  console.error('opencode package smoke failed', { registered, rolePrompts, allowed, blocked, commandOk, configOk, playbookOk, playbookOffOk, guardWithPlaybookOff, lateModelsOk, tuiOk })
   process.exit(1)
 }
 console.log('opencode package smoke: ok')
 `)
-  execFileSync('node', [path.join(temp, 'smoke.mjs')], { cwd: temp, stdio: 'inherit' })
+  execFileSync('node', [path.join(temp, 'smoke.mjs')], {
+    cwd: temp, stdio: 'inherit',
+    // The developer's own user config must not decide the result.
+    env: { ...process.env, XDG_CONFIG_HOME: path.join(temp, 'config') },
+  })
 } finally {
   fs.rmSync(temp, { recursive: true, force: true })
 }
