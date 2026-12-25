@@ -6,7 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { ROLES, DEFAULTS, deepMerge } from '../../lib/core/config.mjs'
 import { configPaths, loadConfig, loadConfigCached, validateConfig } from '../../lib/opencode/config.mjs'
-import { parseModelRef, pickFamily, resolveModel, resolveRoleModels } from '../../lib/opencode/models.mjs'
+import { parseModelRef, pickFamily, pickTier, resolveModel, resolveRoleModels } from '../../lib/opencode/models.mjs'
 import { roleDefs, READ_ONLY_ROLES, shellPrefixes, shellPolicy, parseAgent } from '../../lib/opencode/roles.mjs'
 import { getState, resetState, clearStates, stateCount, logEvent, logPath } from '../../lib/opencode/session.mjs'
 import { beforeCall, afterCall } from '../../lib/opencode/hooks.mjs'
@@ -126,13 +126,82 @@ test('resolveRoleModels maps presets and reports unresolved families', () => {
   assert.deepEqual(r.unresolved, [])
 
   const none = resolveRoleModels(cfgOf(), [], undefined)
-  assert.ok(none.unresolved.includes('scout: haiku'))
+  assert.ok(none.unresolved.includes('scout: fast'))
   assert.equal(none.roles.scout, null)
 
   // A slash form that does not parse is reported instead of silently inheriting the parent model.
   const bad = resolveRoleModels(cfgOf({ presets: { standard: { scout: 'anthropic/' } } }), [], undefined)
   assert.ok(bad.unresolved.includes('scout: anthropic/'))
   assert.equal(bad.roles.scout, null)
+})
+
+const model = (providerID, id, released, input, over = {}) => ({
+  providerID, id, name: id, status: 'active', enabled: true, capabilities: { tools: true },
+  time: { released }, cost: [{ input, output: input * 5, cache: { read: 0, write: 0 } }], ...over,
+})
+const rolesOf = (models, provider, main, over) => {
+  const r = resolveRoleModels(cfgOf(over), models, provider, main)
+  return { ids: Object.fromEntries(Object.entries(r.roles).map(([k, v]) => [k, v && `${v.providerID}/${v.id}`])), unresolved: r.unresolved }
+}
+
+test('roles resolve without a model_map for non-Claude providers', () => {
+  const openai = [
+    model('openai', 'gpt-6-sol', 5, 2), model('openai', 'gpt-6.1-terra', 6, 1), model('openai', 'gpt-6-luna', 5, 0.1),
+    model('openai', 'gpt-5-luna', 3, 0.2), model('openai', 'gpt-7-luna-healthcare', 9, 0.1),
+    model('openai', 'gpt-8-mini', 9, 0.1, { status: 'deprecated' }), model('openai', 'gpt-9-mini', 9, 0.1, { capabilities: { tools: false } }),
+    model('openai', 'gpt-9-nano', 9, 50), model('other', 'gpt-9-mini', 9, 0.1),
+  ]
+  assert.deepEqual(rolesOf(openai, 'openai', 'gpt-6-sol'), {
+    ids: { scout: 'openai/gpt-6-luna', builder: 'openai/gpt-6.1-terra', architect: 'openai/gpt-6-sol', reviewer: 'openai/gpt-6-luna' },
+    unresolved: [],
+  })
+
+  // No mid-size model: edits stay on the main model.
+  const google = [model('google', 'gemini-4-neon', 5, 3), model('google', 'gemini-3.8-flash', 4, 0.75)]
+  assert.equal(rolesOf(google, 'google', 'gemini-4-neon').ids.scout, 'google/gemini-3.8-flash')
+  assert.equal(rolesOf(google, 'google', 'gemini-4-neon').ids.builder, 'google/gemini-4-neon')
+
+  // No light model of the same vendor: unresolved, never another vendor's.
+  const mixed = [model('hub', 'grok-4.7', 5, 2), model('hub', 'glm-5-flash', 6, 0.1)]
+  const r = rolesOf(mixed, 'hub', 'grok-4.7')
+  assert.equal(r.ids.scout, null)
+  assert.deepEqual(r.unresolved, ['scout: fast', 'reviewer: fast'])
+
+  // 'gemini' contains 'mini'.
+  assert.equal(pickTier([model('google', 'gemini-4-neon', 5, 3)], 'fast', { providerID: 'google', id: 'gemini-4-neon' }), null)
+})
+
+test('Claude picks take the newest model and keep a Bedrock region', () => {
+  const m = (id, t) => model('amazon-bedrock', id, t, 1)
+  const list = [
+    m('eu.anthropic.claude-haiku-4-5', 1), m('eu.anthropic.claude-haiku-5-5', 3), m('us.anthropic.claude-haiku-6', 4),
+    m('anthropic.claude-sonnet-5-5', 3), m('us.anthropic.claude-sonnet-5-5', 3), m('eu.anthropic.claude-opus-5-5', 3),
+  ]
+  const { ids } = rolesOf(list, 'amazon-bedrock', 'eu.anthropic.claude-opus-5-5')
+  assert.equal(ids.scout, 'amazon-bedrock/eu.anthropic.claude-haiku-5-5')
+  assert.equal(ids.builder, 'amazon-bedrock/anthropic.claude-sonnet-5-5')
+  assert.equal(ids.architect, 'amazon-bedrock/eu.anthropic.claude-opus-5-5')
+})
+
+test('a mapped model missing from the catalog is unresolved, unless there is no catalog', () => {
+  const over = { model_map: { fast: 'anthropic/claude-haiku-4-5' } }
+  const r = rolesOf([model('openai', 'gpt-6-sol', 5, 2)], 'openai', 'gpt-6-sol', over)
+  assert.equal(r.ids.scout, null)
+  assert.match(r.unresolved[0], /not an installed model/)
+  assert.equal(rolesOf([], undefined, undefined, over).ids.scout, 'anthropic/claude-haiku-4-5')
+})
+
+test('tier names and Claude family names are interchangeable in model_map', () => {
+  assert.deepEqual(resolveModel('fast', { haiku: 'p/h' }), { providerID: 'p', id: 'h' })
+  assert.deepEqual(resolveModel('opus', { deep: 'p/d' }), { providerID: 'p', id: 'd' })
+  assert.deepEqual(resolveModel('fast', { haiku: 'p/h', fast: 'p/f' }), { providerID: 'p', id: 'f' })
+
+  // The project layer wins even when it uses the other name.
+  const dir = tmp()
+  const paths = { user: path.join(dir, 'u.json'), project: path.join(dir, 'p.json') }
+  fs.writeFileSync(paths.user, JSON.stringify({ model_map: { fast: 'user/f', deep: 'user/d' } }))
+  fs.writeFileSync(paths.project, JSON.stringify({ model_map: { haiku: 'project/h' } }))
+  assert.deepEqual(loadConfig(dir, { paths }).cfg.model_map, { deep: 'user/d', haiku: 'project/h' })
 })
 
 test('role definitions come from the shared agents/*.md files', () => {
@@ -177,7 +246,7 @@ test('subagent routing: roles pass, disabled roles are denied, built-ins are map
   let r = beforeCall(ev('subagent', { agent: 'scout', prompt: 'find x' }), { cfg, dir, state: {} })
   assert.equal(r.input.agent, 'scout')
   assert.equal(r.events[0].event, 'spawn')
-  assert.equal(r.events[0].applied_model, 'haiku')
+  assert.equal(r.events[0].applied_model, 'fast')
 
   const mapped = cfgOf({ model_map: { haiku: 'p/h' } })
   r = beforeCall(ev('subagent', { agent: 'scout' }), { cfg: mapped, dir, state: {} })

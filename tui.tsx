@@ -15,7 +15,7 @@ let configCache = { dir: "", at: 0, value: null }
 function configFor(dir) {
   const now = Date.now()
   if (configCache.value && configCache.dir === dir && now - configCache.at < 2000) return configCache.value
-  let value = { name: "standard", errors: 0 }
+  let value = { name: "standard", errors: 0, unresolved: [] }
   try { value = loadPreset(dir) } catch { /* a TUI must render even when the config does not */ }
   configCache = { dir, at: now, value }
   return value
@@ -84,7 +84,7 @@ function useSessionModel(props) {
     let book = {}
     try { book = loadPrices(dir()) } catch { /* Claude models are still priced */ }
     const savings = routingSavings(agents, parentModel, book)
-    return { agents, savings, preset: cfg().name, errors: cfg().errors }
+    return { agents, savings, preset: cfg().name, errors: cfg().errors, unresolved: cfg().unresolved }
   })
 
   return snapshot
@@ -182,7 +182,7 @@ function HomeChip() {
   const parts = createMemo(() => {
     beat()
     const cfg = configFor(dir())
-    return hudChip(cfg.name, { errors: cfg.errors })
+    return hudChip(cfg.name, { errors: cfg.errors, unresolved: cfg.unresolved })
   })
   return <text><Parts parts={parts} /></text>
 }

@@ -122,3 +122,9 @@ test('the bar shows the saving as a percentage, never the session total', () => 
   assert.doesNotMatch(hudLine('t', { savings: { saved: 0.001, baseline: 0.002 } }), /cheaper|extra/)
   assert.doesNotMatch(hudLine('t', { savings: null }), /[$%]/)
 })
+
+test('the HUD says when roles have no usable model', () => {
+  assert.match(hudLine('standard', { unresolved: ['scout: fast', 'reviewer: fast'] }), /⚠ 2 roles without a model · \/mo-doctor/)
+  assert.doesNotMatch(hudLine('standard', { unresolved: ['scout: fast'] }), /ready/)
+  assert.match(hudChip('standard', { unresolved: ['scout: fast'] }).map(p => p.text).join(''), /⚠ 1/)
+})

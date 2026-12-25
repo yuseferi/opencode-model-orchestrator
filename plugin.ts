@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 import { loadConfig, loadConfigCached, validateConfig } from "./lib/opencode/config.mjs"
 import { resolveRoleModels } from "./lib/opencode/models.mjs"
 import { roleDefs, READ_ONLY_ROLES } from "./lib/opencode/roles.mjs"
-import { getState, logEvent, pruneLog, writePriceBook } from "./lib/opencode/session.mjs"
+import { getState, logEvent, pruneLog, writePriceBook, writeRoleStatus } from "./lib/opencode/session.mjs"
 import { priceBook } from "./lib/core/pricing.mjs"
 import { fillFromModelsDev } from "./lib/opencode/catalog.mjs"
 import { beforeCall, afterCall, DEFAULT_SUBAGENTS } from "./lib/opencode/hooks.mjs"
@@ -30,16 +30,16 @@ export default Plugin.define({
     const { cfg, invalid } = loadConfig(dir)
     const configErrors = validateConfig(cfg)
 
-    // Prefer the default provider when auto-detecting a family from installed models.
-    let preferredProviderID
-    try { preferredProviderID = unwrap(await ctx.model.default(), "data")?.providerID } catch { /* no default */ }
+    // Roles without a mapped model are picked relative to the default model.
+    let main
+    try { main = unwrap(await ctx.model.default(), "data") } catch { /* no default */ }
     let models = []
     try {
       models = unwrap(await ctx.model.list(), "data")
       if (!Array.isArray(models)) models = []
     } catch { /* no model list */ }
 
-    const resolved = resolveRoleModels(cfg, models, preferredProviderID)
+    let resolved = resolveRoleModels(cfg, models, main?.providerID, main?.id)
     // Prices for any provider: the `prices` config, then OpenCode's model catalog, then models.dev (from
     // OpenCode's local cache) for models listed at $0. Rebuilt at startup and whenever a subagent finishes
     // (re-listing models and re-reading the config), and written to disk for the TUI, which has no catalog
@@ -121,7 +121,53 @@ export default Plugin.define({
 
     // Only route to roles that registered and have a resolved model; otherwise a role would silently
     // inherit the session model and defeat the routing.
-    const available = new Set([...defs.map(d => d.id)].filter(id => !registrationFailed.has(id) && resolved.roles[id]))
+    const routable = () => new Set(defs.map(d => d.id).filter(id => !registrationFailed.has(id) && resolved.roles[id]))
+    let available = routable()
+    writeRoleStatus(dir, resolved.unresolved)
+
+    // Proxy and custom providers can add their models after this plugin has started, so resolve again
+    // when the catalog changes and before a subagent call. Roles are re-registered only on a change.
+    const refreshOnce = async () => {
+      try {
+        const list = unwrap(await ctx.model.list(), "data")
+        if (!Array.isArray(list)) return
+        let current = main
+        try { current = unwrap(await ctx.model.default(), "data") || main } catch { /* keep the last default */ }
+        const next = resolveRoleModels(loadConfigCached(dir).cfg, list, current?.providerID, current?.id)
+        models = list
+        main = current
+        if (JSON.stringify(next) === JSON.stringify(resolved)) return
+        // Without reload the registered agents keep their first model, so routing must keep it too.
+        if (typeof ctx.agent.reload !== "function") return
+        const previous = resolved
+        resolved = next
+        try { await ctx.agent.reload() } catch (err) { resolved = previous; throw err }
+        available = routable()
+        writeRoleStatus(dir, resolved.unresolved)
+        logEvent(dir, { event: "models_resolved", preset: resolved.name, unresolved: resolved.unresolved, models: resolved.roles })
+      } catch (err) {
+        logEvent(dir, { event: "hook_error", hook: "models", message: String(err?.message || err) })
+      }
+    }
+    // One at a time: a parallel subagent call must wait for the re-registration, not run on the old model.
+    let refreshing = Promise.resolve()
+    // A host that stalls here must not hold up subagent calls: give up waiting and use what is registered.
+    const refreshModels = () => (refreshing = refreshing.then(() => {
+      let timer
+      const timeout = new Promise(resolve => {
+        timer = setTimeout(() => {
+          logEvent(dir, { event: "hook_error", hook: "models", message: "model refresh timed out" })
+          resolve()
+        }, 5000)
+      })
+      return Promise.race([refreshOnce(), timeout]).finally(() => clearTimeout(timer))
+    }))
+    const watch = new AbortController()
+    ;(async () => {
+      try {
+        for await (const _ of ctx.event.subscribe({ types: ["model.updated"], signal: watch.signal })) await refreshModels()
+      } catch { /* older host without this event: the check before each subagent call remains */ }
+    })()
 
     if (registrationFailed.size) {
       const roles = [...registrationFailed]
@@ -137,6 +183,9 @@ export default Plugin.define({
       const lines = [...configErrors, ...(invalid || []).map(i => `${i.path}: ${i.message}`)]
       console.warn(`model-orchestrator: OpenCode config problems:\n  ${lines.join("\n  ")}`)
     }
+    if (resolved.unresolved.length) {
+      console.warn(`model-orchestrator: no usable model for ${resolved.unresolved.join(", ")}. These roles are not routed; run /mo-doctor.`)
+    }
     try { pruneLog(dir) } catch { /* no log yet */ }
 
     // A missing session id must not put unrelated sessions into one shared state bucket.
@@ -150,10 +199,11 @@ export default Plugin.define({
       return {}
     }
 
-    await ctx.tool.hook("execute.before", (event) => {
+    await ctx.tool.hook("execute.before", async (event) => {
+      if (event?.tool === "subagent") await refreshModels()
       let decision
       try {
-        decision = beforeCall(event, { cfg: loadConfigCached(dir).cfg, dir, state: stateFor(event), subagents, available, agentsDir })
+        decision = beforeCall(event, { cfg: loadConfigCached(dir).cfg, dir, state: stateFor(event), subagents, available, agentsDir, models: resolved.roles })
         for (const e of decision.events || []) logEvent(dir, { ...e, session_id: event.sessionID })
       } catch (err) {
         logEvent(dir, { event: "hook_error", hook: "before", session_id: event.sessionID, message: String(err?.message || err) })
@@ -210,7 +260,10 @@ export default Plugin.define({
           if (info?.parentID) return
         } catch { /* session lookup unavailable */ }
         playbookInjected.add(sessionID)
-        event.prompt.text = `${buildPlaybook(cfg, dir, { roleName: r => r, tool: 'subagent', handoff: '/mo-handoff' })}\n\n${text}`
+        // Do not advertise a role the guard would reject for lack of a model.
+        const missing = ROLES.filter(r => !available.has(r))
+        const usable = { ...cfg, disabled_agents: [...(Array.isArray(cfg.disabled_agents) ? cfg.disabled_agents : []), ...missing] }
+        event.prompt.text = `${buildPlaybook(usable, dir, { roleName: r => r, tool: 'subagent', handoff: '/mo-handoff' })}\n\n${text}`
       })
     } catch (err) {
       logEvent(dir, { event: "hook_error", hook: "prompt", message: String(err?.message || err) })
@@ -223,19 +276,16 @@ export default Plugin.define({
           name: "mo-init",
           description: "Create the base config, playbook, memory index and .gitignore entries.",
           execute: async ({ sessionID }) => {
-            let modelMap = {}
-            try {
-              const list = unwrap(await ctx.model.list(), "data")
-              const def = unwrap(await ctx.model.default(), "data")
-              const { cfg } = loadConfigCached(dir)
-              const r = resolveRoleModels(cfg, Array.isArray(list) ? list : [], def?.providerID)
-              const { preset } = activePreset(cfg)
-              for (const role of ROLES) {
-                const value = preset[role]
-                const ref = r.roles[role]
-                if (value && value !== "off" && ref && !String(value).includes("/")) modelMap[value] = `${ref.providerID}/${ref.id}`
+            await refreshModels()
+            const modelMap = {}
+            const { preset } = activePreset(loadConfigCached(dir).cfg)
+            for (const role of ROLES) {
+              const value = preset[role]
+              const ref = resolved.roles[role]
+              if (value && value !== "off" && ref && !String(value).includes("/")) {
+                modelMap[value] = `${ref.providerID}/${ref.id}${ref.variant ? `#${ref.variant}` : ""}`
               }
-            } catch { /* fall back to the shipped example */ }
+            }
             await ctx.session.synthetic({ sessionID, text: initProject(dir, { examplePath, modelMap }) })
           },
         })
@@ -305,6 +355,7 @@ export default Plugin.define({
     }
 
     return () => {
+      watch.abort()
       try { stopUsage?.() } catch { /* already stopped */ }
     }
   },

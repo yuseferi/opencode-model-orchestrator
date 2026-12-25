@@ -70,6 +70,40 @@ test('init creates the base files and never overwrites the config', () => {
   assert.equal(JSON.parse(fs.readFileSync(configFile, 'utf8')).preset, 'max')
 })
 
+test('init writes only the models it was given and blocks the project\'s own full test runs', () => {
+  const dir = tmp()
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ scripts: { test: 'vitest' } }))
+  fs.writeFileSync(path.join(dir, 'pnpm-lock.yaml'), '')
+  const shipped = new URL('../../model-orchestrator.example.json', import.meta.url).pathname
+  const text = initProject(dir, { examplePath: shipped, modelMap: { fast: 'openai/gpt-6-luna' } })
+  const cfg = JSON.parse(fs.readFileSync(path.join(dir, '.opencode', 'model-orchestrator.json'), 'utf8'))
+  assert.deepEqual(cfg.model_map, { fast: 'openai/gpt-6-luna' })
+  assert.deepEqual(cfg.guards.narrow_tests.block, ['pnpm test $', 'pnpm run test $'])
+  assert.equal(cfg.guards.loop, true)
+  assert.match(text, /fast → openai\/gpt-6-luna/)
+
+  const bare = tmp()
+  initProject(bare, { examplePath: shipped, modelMap: {} })
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(bare, '.opencode', 'model-orchestrator.json'), 'utf8')).model_map, {})
+})
+
+test('doctor flags a mapped model that is not installed and suggests cheaper ones', async () => {
+  await withXdgAsync(async () => {
+    const dir = tmp()
+    initProject(dir, { modelMap: { fast: 'anthropic/claude-haiku-4-5' } })
+    const cost = (input, output) => [{ input, output, cache: { read: 0, write: 0 } }]
+    const text = await doctorReport(dir, {
+      model: {
+        list: async () => [{ providerID: 'x', id: 'big', cost: cost(2, 10) }, { providerID: 'x', id: 'tiny', cost: cost(0.1, 0.5) }],
+        default: async () => ({ providerID: 'x', id: 'big' }),
+      },
+      agent: doctorCtx().agent,
+    })
+    assert.match(text, /WARN\s+scout: fast \(anthropic\/claude-haiku-4-5 is not an installed model\)/)
+    assert.match(text, /"fast": "x\/tiny"/)
+  })
+})
+
 test('setPreset shows and switches presets at team/local/user scope', () => withXdg(() => {
   const dir = tmp()
   assert.match(setPreset(dir, ''), /Active preset: standard/)
@@ -185,9 +219,9 @@ test('doctor resolves models and checks registered agents', async () => {
     }
     const text = await doctorReport(dir, ctx)
     assert.match(text, /preset standard/)
-    assert.match(text, /scout: haiku → p\//)
-    assert.match(text, /builder: sonnet → p\//)
-    assert.match(text, /architect: opus → p\//)
+    assert.match(text, /scout: fast → p\/claude-haiku/)
+    assert.match(text, /builder: balanced → p\/claude-sonnet/)
+    assert.match(text, /architect: deep → p\/claude-opus/)
     assert.match(text, /scout agent registered/)
   })
 })
